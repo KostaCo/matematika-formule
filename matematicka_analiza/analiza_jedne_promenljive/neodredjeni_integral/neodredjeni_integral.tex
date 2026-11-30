@@ -1,0 +1,481 @@
+\section{Neodređeni integral}
+\subsection{Primitivna funkcija i neodređeni integral}
+Neka je data funkcija $f:(a, b) \to \mathbb{R}$.
+\begin{definition}
+    Funkcija $F:(a, b) \to \mathbb{R}$ je \textbf{primitivna funkcija} funkcije $f$ ako je diferencijabilna i važi
+    \[ (\forall x \in (a, b)) \; \frac{d}{dx}F(x) = f(x). \]
+\end{definition}
+
+\noindent \textbf{Primer} \begin{enumerate}[label=\alph*)]
+    \item Funkcija \(F(x) = \sin x\) je primitivna funkcija funkcije \(f(x) = \cos x\) na \(\mathbb{R}\) jer važi \((\sin x)' = \cos x\).
+    Funkcija \(F(x) = \sin x + 1\) je primitivna funkcija funkcije \(f(x) = \cos x\).
+    Sve funkcije oblika \(F(x) = \sin x + C\), gde je \(C\) konstanta, su primitivne funkcije funkcije \(f(x) = \cos x\) jer važi \((\sin x + C)' = \cos x\).
+    
+    \item Sve funkcije oblika \(F(x) = \frac{x^2}{2} + C\), gde je \(C\) konstanta, su primitivne funkcije funkcije \(f(x) = x\) jer važi \((\frac{x^2}{2} + C)' = x\).
+    
+\end{enumerate}
+\begin{theorem}\
+    \begin{enumerate}[label=\alph*)]
+        \item Ako je $F:(a, b) \to \mathbb{R}$ primitivna funkcija funkcije $f:(a, b) \to \mathbb{R}$, onda je i $F(x) + C$ primitivna
+    funkcija funkcije $f$ za svako $C \in \mathbb{R}$.  
+        \item Ako su $F_1$ i $F_2$ primitivne funkcije funkcije $f$ na $(a, b)$, onda se one razlikuju za konstantu, tj. važi $F_1(x) - F_2(x) = C \in \mathbb{R}$ za svako $x \in (a, b)$.
+    \end{enumerate}
+    
+\end{theorem}
+
+\begin{proof}
+    \begin{enumerate}[label=\alph*)]
+        \item Ako je \(F'(x) = f(x)\) za svako \(x \in (a, b)\), onda je 
+        \((F(x) + C)' = F'(x) = f(x)\), pa je \(F(x) + C\) primitivna funkcija funkcije \(f\).
+        
+        \item Neka je \(F(x) = F_1(x) - F_2(x)\), \(x \in (a, b)\). Tada je
+        \[
+            F'(x) = (F_1(x) - F_2(x))' = F_1'(x) - F_2'(x) = f(x) - f(x) = 0,
+        \]
+        a odatle \(F(x) = C\) za svako \(x \in (a, b)\). (Primenili smo teoremu iz Analize 1: Ako je \(F'(x) = 0 \;\; \forall x \in (a, b)\), onda je \(F(x) = C \;\; \forall x \in (a, b)\).)
+    \end{enumerate}
+\end{proof}
+
+\noindent \textbf{Napomena:} Primitivne funkcije smo definisali na intervalima.
+Za funkciju \(F(x) = \operatorname{arcctg} \frac{1}{x}\), \(F: \mathbb{R} \setminus \{0\} \to \mathbb{R}\) važi \(F'(x) = \frac{1}{1+x^2}\)
+za svako \(x \in (-\infty, 0) \cup (0, +\infty)\), ali nećemo reći da je
+\(F(x)\) primitivna funkcija funkcije \(f(x) = \frac{1}{1+x^2}\) na \((-\infty, 0) \cup (0, +\infty)\),
+već da je \(F_1(x) = \operatorname{arcctg} \frac{1}{x}\), \(F_1: (-\infty, 0) \to \mathbb{R}\) primitivna funkcija
+funkcije \(f(x) = \frac{1}{1+x^2}\) na \((-\infty, 0)\) i \(F_2(x) = \operatorname{arcctg} \frac{1}{x}\), \(F_2: (0, +\infty) \to \mathbb{R}\)
+primitivna funkcija funkcije \(f(x) = \frac{1}{1+x^2}\) na \((0, +\infty)\).
+
+\newpage
+
+\begin{definition}
+    Skup svih primitivnih funkcija funkcije $f:(a, b) \to \mathbb{R}$ se zove \textbf{neodređeni integral} funkcije $f$ i označava
+    sa \[ \int f(x) \; dx. \] U ovom izrazu se $f(x)$ zove \textbf{podintegralna funkcija}, a $f(x)\;dx$ \textbf{podintegralni
+    izraz}. Ako je $F(x)$ primitivna funkcija funkcije $f(x)$ na nekom intervalu, onda se na osnovu prethodne teoreme može zapisati
+    $ \int f(x) \; dx = \{ F(x) + C \;|\; C \in \mathbb{R}\}$, odnosno samo
+    \[ \int f(x) \; dx = F(x) + C. \]
+\end{definition}
+
+\begin{theorem}
+    Neka je $F(x)$ primitivna funkcija funkcije $f(x)$ na nekom intervalu. Tada je
+    \begin{enumerate}[label=\alph*)]
+        \item $\displaystyle d\left(\int f(x) \; dx\right) = f(x)\;dx$
+        \item $\displaystyle \int d F(x) = F(x) + C$
+        \item $\displaystyle \int \lambda f(x) \; dx = \lambda \int f(x)\;dx, \;\; \lambda \in \mathbb{R}\setminus\{0\}$
+        \item $\displaystyle \int\left(f(x) + g(x)\right)\;dx = \int f(x)\;dx + \int g(x)\;dx$, gde su $f$ i $g$ definisane na nekom intervalu.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}\
+    \begin{enumerate}[label=\alph*)]
+        \item \(d\left(\int f(x) dx\right) = d(F(x) + C) = F'(x) dx = f(x) dx\)
+        \item \(\int dF(x) = \int F'(x) dx = \int f(x) dx = F(x) + C\)
+        \item \(\left(\lambda \int f(x) dx\right)' = \lambda \left(\int f(x) dx\right)' = \lambda (F(x) + C)' = \lambda F'(x) = \lambda f(x)\) \\
+        \(\left(\int \lambda f(x) dx\right)' = \lambda f(x)\)
+        \item \(\left(\int (f(x) + g(x)) dx\right)' = f(x) + g(x)\) \\
+        \(\left(\int f(x) dx + \int g(x) dx\right)' = \left(\int f(x) dx\right)' + \left(\int g(x) dx\right)' = f(x) + g(x)\)
+    \end{enumerate}
+\end{proof}
+
+Posmatrajmo funkciju \(f_1(x) = \frac{1}{x}\) na \((0, +\infty)\). Jedna primitivna funkcija funkcije \(f_1\) je \(F_1(x) = \ln x\) na \((0, +\infty)\). Odavde je
+\[
+    \int \frac{1}{x} dx = \ln x + C \quad \text{na } (0, +\infty).
+\]
+Neka je \(f_2(x) = \frac{1}{x}\), \(f_2: (-\infty, 0) \to \mathbb{R}\). Jedna primitivna funkcija funkcije \(f_2\) je \linebreak\(F_2(x) = \ln(-x)\) na \((-\infty, 0)\) \(\left((\ln(-x))' = \frac{1}{-x} \cdot (-x)' = \frac{1}{x}\right)\).
+Odavde je
+\[
+    \int \frac{1}{x} dx = \ln(-x) + C \quad \text{na } (-\infty, 0).
+\]
+Često se oba neodređena integrala pišu kao jedan
+\[
+    \int \frac{1}{x} dx = \ln|x| + C \quad \text{na } (-\infty, 0) \cup (0, +\infty)
+\]
+kojeg treba posmatrati kao 2 slučaja (\(x > 0\) i \(x < 0\)) pri čemu i konstante mogu biti različite na svakom od tih intervala.
+
+Slično je i sa funkcijom \(f(x) = \frac{1}{\cos^2 x}\) na \(U = \bigcup_{k \in \mathbb{Z}} \left(-\frac{\pi}{2} + k\pi, \frac{\pi}{2} + k\pi\right)\).
+S obzirom na to da je \((\operatorname{tg} x)' = \frac{1}{\cos^2 x}\) na svakom intervalu,
+imamo
+\[
+    \int \frac{1}{\cos^2 x} dx = \operatorname{tg} x + C \quad \text{na svakom intervalu } \left(-\frac{\pi}{2} + k\pi, \frac{\pi}{2} + k\pi\right), k \in \mathbb{Z}.
+\]
+Kao i u prethodnom slučaju (za funkciju \(f(x) = \frac{1}{x}\)) pisaćemo
+\[
+    \int \frac{1}{\cos^2 x} dx = \operatorname{tg} x + C
+\]
+pri čemu i konstante mogu biti različite na svakom od tih intervala.
+
+
+\subsubsection{Tablica neodređenih integrala}
+Navešćemo tablicu neodređenih integrala imajući u vidu da neke podintegralne funkcije su definisane na uniji otvorenih intervala i da formula važi na intervalu.
+
+\begin{enumerate}[label=\arabic*)]
+    \item \(\displaystyle \int x^a dx = \frac{x^{a+1}}{a+1} + C, \quad a \neq -1\)
+    \item \(\displaystyle \int \frac{dx}{x} = \ln|x| + C\)
+    \item \(\displaystyle \int e^x dx = e^x + C\)
+    \item \(\displaystyle \int a^x dx = \frac{a^x}{\ln a} + C, \quad a > 0, a \neq 1\)
+    \item \(\displaystyle \int \sin x \, dx = -\cos x + C\)
+    \item \(\displaystyle \int \cos x \, dx = \sin x + C\)
+    \item \(\displaystyle \int \frac{dx}{\cos^2 x} = \operatorname{tg} x + C\)
+    \item \(\displaystyle \int \frac{dx}{\sin^2 x} = -\operatorname{ctg} x + C\)
+    \item \(\displaystyle \int \frac{dx}{\sqrt{1-x^2}} = \arcsin x + C\)
+    \item \(\displaystyle \int \frac{dx}{1+x^2} = \operatorname{arcctg} x + C\)
+    \item \(\displaystyle \int \frac{dx}{\sqrt{x^2 \pm 1}} = \ln|x + \sqrt{x^2 \pm 1}| + C\)
+    \item \(\displaystyle \int \frac{dx}{1-x^2} = \frac{1}{2} \ln\left|\frac{1+x}{1-x}\right| + C\)
+\end{enumerate}
+
+\noindent \textbf{Primer:}
+
+\begin{align*}
+\int \frac{(2-\sqrt{x})(3+x)}{x^2} dx &= \int \frac{6+2x-3\sqrt{x}-x^{\frac{3}{2}}}{x^2} dx = \int \frac{6}{x^2} dx + \int \frac{2}{x} dx - \int \frac{3\sqrt{x}}{x^2} dx \\
+&\quad - \int \frac{1}{\sqrt{x}} dx = 6 \int \frac{dx}{x^2} + 2 \int \frac{dx}{x} - 3 \int x^{-\frac{3}{2}} dx - \int x^{-\frac{1}{2}} dx = \\
+&= 6 \int x^{-2} dx + 2 \int \frac{dx}{x} - 3 \int x^{-\frac{3}{2}} dx - \int x^{-\frac{1}{2}} dx = \\
+&= 6 \frac{x^{-2+1}}{-2+1} + 2 \ln|x| - 3 \frac{x^{-\frac{3}{2}+1}}{-\frac{3}{2}+1} - \frac{x^{-\frac{1}{2}+1}}{-\frac{1}{2}+1} + C \\
+&= - \frac{6}{x} + 2 \ln|x| + \frac{6}{\sqrt{x}} - 2\sqrt{x} + C
+\end{align*}
+
+\subsection{Smena promenljive i parcijalna integracija}
+\subsubsection{Smena promenljive}
+Neka je data funkcija $f:(a, b) \to \mathbb{R}$ i neka je $F:(a, b) \to \mathbb{R}$ njena primitivna funkcija. Tada je 
+$\int f(x)\;dx = F(x) + C$.
+
+\begin{theorem}[Smena promenljive]
+    Neka je $\varphi:(\alpha, \beta) \to (a, b)$ diferencijabilna funkcija. Tada na intervalu $(\alpha, \beta)$ važi 
+    \[ \int f(\varphi(t))\varphi'(t) \; dt = F(\varphi(t)) + C. \]
+\end{theorem}
+
+\begin{proof}
+    Izvod leve strane je
+    \[
+        \left(\int f(\varphi(t))\varphi'(t)dt\right)' = f(\varphi(t))\varphi'(t),
+    \]
+    a desne je
+    \[
+        (F(\varphi(t)) + C)' = F'(\varphi(t)) \cdot \varphi'(t) + C' = f(\varphi(t))\varphi'(t)
+    \]
+    S obzirom da su izvodi jednaki, onda se leva i desna strana razlikuju za neku konstantu, pa je
+    \[
+        \int f(\varphi(t))\varphi'(t)dt = F(\varphi(t)) + C \quad \text{na intervalu } (\alpha, \beta).
+    \]
+\end{proof}
+
+\noindent \textbf{Primer:} Odrediti \(\int t \sin(t^2)dt\) na \((0, +\infty)\)
+
+Neka je \(f(x) = \sin x\), \(f: (0, +\infty) \to \mathbb{R}\) i \(F(x) = -\cos x\) jedna njena primitivna funkcija.
+Neka je \(\varphi: (0, +\infty) \to (0, +\infty)\), \(\varphi(t) = t^2\) diferencijabilna.
+Na osnovu prethodnog stava
+\[
+    \int f(\varphi(t))\varphi'(t)dt = F(\varphi(t)) + C \quad \text{na intervalu } (0, +\infty)
+\]
+odnosno
+\[
+    \int \sin(t^2)(2t)dt = -\cos(t^2) + C,
+\]
+odakle je
+\[
+    \int t \sin(t^2)dt = -\frac{1}{2}\cos(t^2) + C \quad \text{na } (0, +\infty)
+\]
+
+U prethodnom stavu smo uveli smenu \(x = \varphi(t)\) i imali smo \(dx = \varphi'(t)dt\). Ako uvedemo smenu \(\varphi(x) = \psi(t)\) onda imamo \(\varphi'(x)dx = \psi'(t)dt\).
+
+
+\subsubsection{Parcijalna integracija}
+
+\begin{theorem}
+    Neka su $u, v:(a, b) \to \mathbb{R}$ diferencijabilne funkcije i neka postoji primitivna funkcija funkcije $u'(x)v(x)$. Tada
+    postoji primitivna funkcija funkcije $u(x)v'(x)$ i važi
+    \[ \int u(x) v'(x) \; dx = u(x)v(x) - \int u'(x) v(x) \;dx. \]
+\end{theorem}
+
+\begin{proof}
+    S obzirom na to da je \((u(x)v(x))' = u'(x)v(x) + u(x)v'(x)\), \\
+    važi \(\displaystyle \int (u(x)v(x))'dx = \int u'(x)v(x)dx + \int u(x)v'(x)dx\), i
+    \[
+        \int u(x)v'(x)dx = u(x)v(x) - \int u'(x)v(x)dx,
+    \]
+    to jest
+    \[
+        \int u(x)dv(x) = u(x)v(x) - \int v(x)du(x)
+    \]
+    (skraćen zapis je \(\int udv = uv - \int vdu\))
+\end{proof}
+
+\noindent \textbf{Primer:}
+\begin{enumerate}[label=\alph*)]
+    \item \begin{align*}
+        \int x \ln x \, dx &= \left( \begin{array}{ll}
+            u(x) = \ln x & \implies du = \frac{1}{x}dx \\[1ex]
+            dv(x) = x dx & \implies v = \frac{x^2}{2}
+        \end{array} \right) = \\
+        &= \frac{1}{2}x^2 \ln x - \int \frac{1}{x} \cdot \frac{x^2}{2} dx = \frac{1}{2}x^2 \ln x - \frac{1}{2} \int x dx = \\
+        &= \frac{1}{2}x^2 \ln x - \frac{1}{2} \frac{x^2}{2} + C = \frac{1}{2}x^2 \ln x - \frac{x^2}{4} + C
+    \end{align*}
+    
+    \item Neka je \(\displaystyle I_n = \int \frac{dx}{(x^2+1)^n}\), \(n \in \mathbb{N}\)
+    
+    Za \(n=1\) \quad \(\displaystyle I_1 = \int \frac{dx}{x^2+1} = \operatorname{arcctg} x + C\)
+    
+    Za \(n=2\) \quad \(\displaystyle I_2 = \int \frac{dx}{(x^2+1)^2}\)
+    
+    Uvedimo parcijalnu integraciju u \(I_1\)
+    \begin{align*}
+        I_1 = \int \frac{dx}{x^2+1} &= \left( \begin{array}{ll}
+            u = \frac{1}{x^2+1} & \implies du = -\frac{2x}{(x^2+1)^2}dx \\[1ex]
+            dv = dx & \implies v = x
+        \end{array} \right) = \\
+        &= \frac{x}{x^2+1} + 2 \int \frac{x^2 dx}{(x^2+1)^2} = \frac{x}{x^2+1} + 2 \int \frac{x^2+1-1}{(x^2+1)^2} dx = \\
+        &= \frac{x}{x^2+1} + 2 \left( \int \frac{dx}{x^2+1} - \int \frac{dx}{(x^2+1)^2} \right) = \frac{x}{x^2+1} + 2(I_1 - I_2)
+    \end{align*}
+    Odavde \quad \(\displaystyle I_2 = \frac{1}{2} \left( \frac{x}{x^2+1} + I_1 \right) = \frac{1}{2} \left( \frac{x}{x^2+1} + \operatorname{arcctg} x \right) + C\)
+    
+    Na sličan način (korišćenjem parcijalne integracije u \(I_n\)) se može dokazati: \linebreak \(\displaystyle I_{n+1} = \frac{1}{2n} \left( \frac{x}{(x^2+1)^n} + (2n-1)I_n \right)\), \(n \in \mathbb{N}\).
+    \begin{align*}
+        I_n = \int \frac{dx}{(x^2+1)^n} &= \left( \begin{array}{ll}
+            u = \frac{1}{(x^2+1)^n} & \implies du = -\frac{n2x}{(x^2+1)^{n+1}}dx \\[1ex]
+            dv = dx & \implies v = x
+        \end{array} \right)\\ &= \frac{x}{(x^2+1)^n} - \int \frac{-n2x^2}{(x^2+1)^{n+1}} dx \\
+        &= \frac{x}{x^2+1} + 2n \int \frac{x^2+1-1}{(x^2+1)^{n+1}} dx \\  &= \frac{x}{x^2+1} + 2n \int \frac{dx}{(x^2+1)^n} - 2n \int \frac{dx}{(x^2+1)^{n+1}} \\
+        &= \frac{x}{x^2+1} + 2n I_n - 2n I_{n+1}, \quad n \in \mathbb{N}
+    \end{align*}
+    Odavde \quad \(\displaystyle I_{n+1} = \frac{1}{2n} \left[ \frac{x}{(x^2+1)^n} + (2n-1)I_n \right]\)
+\end{enumerate}
+
+\subsection{Integracija racionalnih funkcija}
+
+Neka su $P(x)$ i $Q(x)$ polinomi nad $\mathbb{R}$. Svaku racionalnu funkciju $\frac{P(x)}{Q(x)}$ možemo na jedinstven način 
+zapisati u obliku \[ \frac{P(x)}{Q(x)} = T(x) + \frac{P_1(x)}{Q(x)}, \] gde je $T(x)$ polinom i $\operatorname{deg}P_1 < \operatorname{deg}Q$.
+Polinom $Q(x)$ možemo rastaviti na polinome oblika $x-a$ (linearni) i $x^2 + bx + c$ (kvadratni koji su nerastavljivi nad $\mathbb{R}$).
+Dakle, 
+\[ Q(x) = A \prod_{i=1}^p (x-a_i)^{k_i} \prod_{i=1}^q (x^2 + b_ix + c_i)^{l_i}, \;\; \sum_{i=1}^{p}k_i = n, \;\; A, a_i, b_i, c_i \in \mathbb{R}, \;\;b_i^2 - 4c_i < 0. \]
+
+\begin{theorem}
+    Racionalna funkcija
+    \[ \frac{P_1(x)}{Q(x)}, \;\; \operatorname{deg}P_1 < \operatorname{deg} Q \] se može zapisati u obliku
+    \[ \frac{P_1(x)}{Q(x)} = \sum_{i=1}^{p} \sum_{k=1}^{k_i} \frac{A_{i,k}}{(x - a_i)^k} + \sum_{j=1}^{q} \sum_{m=1}^{l_j} \frac{B_{j,m} x + C_{j,m}}{(x^2 + \beta_j x + \gamma_j)^m}.  \]
+\end{theorem}
+
+Dokaz teoreme sledi na osnovu sledeće dve leme.
+
+\begin{lemma}
+    Neka je \(a\) realna nula reda \(k\) polinoma \(Q(x)\) i neka je \(\frac{P(x)}{Q(x)}\) pravi razlomak $(\deg P < \deg Q)$. Tada se on može napisati u obliku
+    \[
+        \frac{P(x)}{Q(x)} = \frac{A}{(x-a)^k} + \frac{P_1(x)}{(x-a)^{k-s}Q_1(x)}, \quad A\text{-const}, s \in \mathbb{N}, 1 \leq s \leq k \text{, poslednji razlomak je pravi.}
+    \]
+\end{lemma}
+
+\begin{proof}
+    \begin{align*}
+        \frac{P(x)}{Q(x)} = \frac{P(x)}{(x-a)^k Q_1(x)} &= \frac{A}{(x-a)^k} + \frac{P(x)}{(x-a)^k Q_1(x)} - \frac{A}{(x-a)^k} = \\
+        &= \frac{A}{(x-a)^k} + \frac{P(x) - A Q_1(x)}{(x-a)^k Q_1(x)}
+    \end{align*}
+    Izaberimo \(A\) tako da je \(P(a) - A Q_1(a) = 0\) (to jest \(A = \frac{P(a)}{Q_1(a)}\)). Postoji \(s \in \mathbb{N}\) t.d. \((x-a)^s \mid P(x) - A Q_1(x)\) (\(s\) maksimalno).
+    \[
+        \frac{P(x)}{Q(x)} = \frac{A}{(x-a)^k} + \frac{P(x) - A Q_1(x)}{(x-a)^k Q_1(x)} = \frac{A}{(x-a)^k} + \frac{P_1(x)}{(x-a)^{k-s} Q_1(x)}
+    \]
+\end{proof}
+
+\begin{lemma}[Lema 2]
+    Neka je \(\frac{P(x)}{Q(x)}\) pravi razlomak i \(Q(x)\) se može napisati u obliku 
+    \[
+        Q(x) = (x^2+\alpha x+\beta)^k Q_1(x), \quad \alpha^2 - 4\beta < 0, \text{ a } x^2+\alpha x+\beta \text{ i } Q_1(x) \text{ nemaju zajedničkih nula.}
+    \]
+    Tada se \(\frac{P(x)}{Q(x)}\) može napisati u obliku
+    \[
+        \frac{P(x)}{Q(x)} = \frac{Ax+B}{(x^2+\alpha x+\beta)^k} + \frac{P_1(x)}{(x^2+\alpha x+\beta)^{k-s} Q_1(x)}, 
+    \]
+    \[A, B \text{ konstante}, s \in \mathbb{N}, 1 \leq s \leq k, \text{ poslednji razlomak je pravi.}\]
+\end{lemma}
+
+\begin{proof}[Dokaz teoreme]
+    Neka je \(Q(x) = (x-a_1)^{k_1} \dots (x-a_p)^{k_p} (x^2+b_1 x+c_1)^{l_1} \dots (x^2+b_q x+c_q)^{l_q}\).
+    
+    Primenom leme 1 dobijamo (za nulu \(a_1\))
+    \[
+        \frac{P_1(x)}{Q(x)} = \frac{A}{(x-a_1)^{k_1}} + \frac{P_2(x)}{(x-a_1)^{k_1-s} Q_1(x)}.
+    \]
+    Zatim, primenimo lemu 1 na racionalnu funkciju \(\frac{P_2(x)}{(x-a_1)^{k_1-s} Q_1(x)}\) i dobićemo
+    \[
+        \frac{P_2(x)}{Q(x)} = \frac{A}{(x-a_1)^{k_1}} + \frac{A_1}{(x-a_1)^{k_1-s}} + \frac{P_3(x)}{(x-a_1)^{k_1-s-s_1} Q_1(x)}.
+    \]
+    Nastavljajući postupak dobijamo
+    \[
+        \frac{P_1(x)}{Q(x)} = \frac{A_{1,1}}{x-a_1} + \dots + \frac{A_{1,k_1}}{(x-a_1)^{k_1}} + \frac{P_k(x)}{Q_1(x)}.
+    \]
+    Posle primene leme 1 na realne nule \(a_1, \dots, a_p\) dobijamo
+    \[
+        \frac{P_1(x)}{Q(x)} = \left( \frac{A_{1,1}}{x-a_1} + \dots + \frac{A_{1,k_1}}{(x-a_1)^{k_1}} \right) + \dots + \left( \frac{A_{p,1}}{x-a_p} + \dots + \frac{A_{p,k_p}}{(x-a_p)^{k_p}} \right) + \frac{T(x)}{L(x)}.
+    \]
+    Primenićemo lemu 2 na \(\frac{T(x)}{L(x)}\)
+    \[
+        L(x) = (x^2+b_1 x+c_1)^{l_1} \dots (x^2+b_q x+c_q)^{l_q}
+    \]
+    za \((x^2+b_1 x+c_1)^{l_1}, \dots, (x^2+b_q x+c_q)^{l_q}\) (slično kao što smo primenjivali lemu 1)
+    \begin{align*}
+        \frac{P_1(x)}{Q(x)} &= \left( \frac{A_{1,1}}{x-a_1} + \dots + \frac{A_{1,k_1}}{(x-a_1)^{k_1}} \right) + \dots + \left( \frac{A_{p,1}}{x-a_p} + \dots + \frac{A_{p,k_p}}{(x-a_p)^{k_p}} \right) + \\
+        & + \left( \frac{B_{1,1} x+C_{1,1}}{x^2+b_1 x+c_1} + \dots + \frac{B_{1,l_1} x+C_{1,l_1}}{(x^2+b_1 x+c_1)^{l_1}} \right) + \dots +\\
+         &+ \left( \frac{B_{q,1} x+C_{q,1}}{x^2+b_q x+c_q} + \dots + \frac{B_{q,l_q} x+C_{q,l_q}}{(x^2+b_q x+c_q)^{l_q}} \right)
+    \end{align*}
+\end{proof}
+
+Razlomci na desnoj strani zovu se \textbf{prosti razlomci}.
+Koeficijente \(A_{i,j}, B_{i,j}\) i \(C_{i,j}\) dobijamo na sledeći način:
+Množimo jednakost sa \(Q(x)\), sredimo desnu stranu (predstavimo je kao polinom) i izjednačimo polinome leve i desne strane (dva polinoma su jednaka ako imaju iste koeficijente), odakle dobijamo sistem linearnih jednačina po \(A_{i,j}, B_{i,j}, C_{i,j}\) koji rešimo.
+Pomoću prethodne teoreme \(\displaystyle \int \frac{P_1(x)}{Q(x)} dx\) se svodi na integrale \(\displaystyle \int \frac{A_{i,j}}{(x-a_i)^j} dx\) i \(\displaystyle \int \frac{B_{i,j} x + C_{i,j}}{(x^2+b_i x+c_i)^j} dx\) koji se mogu rešiti.
+
+\vspace{0.5cm}
+
+\noindent \textbf{Primer:} Naći \(\displaystyle \int \frac{x^4 - x^3 - 2x^2 + x - 2}{x^3 - x^2} dx\).
+
+Deljenjem polinoma \(P(x) = x^4 - x^3 - 2x^2 + x - 2\) polinomom \(Q(x) = x^3 - x^2\)
+dobjiamo polinome \(P_1(x)\) (ostatak) i \(T(x)\) (količnik)
+\begin{center}
+\begin{tabular}{r@{\quad}l}
+    \((x^4 - x^3 - 2x^2 + x - 2)\) & \(: (x^3 - x^2) = x\) \\
+    \(\underline{x^4 - x^3}\) & \\
+    \(-2x^2 + x - 2\) &
+\end{tabular}
+\end{center}
+\(P_1(x) = -2x^2 + x - 2\) i \(T(x) = x\)
+
+\[
+    \int \frac{P(x)}{Q(x)} dx = \int \left( x + \frac{-2x^2 + x - 2}{x^3 - x^2} \right) dx = \int x dx + \int \frac{-2x^2 + x - 2}{x^3 - x^2} dx
+\]
+
+Rastavićemo polinom \(Q(x)\)
+\[
+    Q(x) = x^2(x-1)
+\]
+Prema teoremi, postoje koeficijenti \(A, B\) i \(C\) tako da je
+\[
+    \frac{P_1(x)}{Q(x)} = \frac{-2x^2 + x - 2}{x^2(x-1)} = \frac{A}{x} + \frac{B}{x^2} + \frac{C}{x-1} \quad \Big/ \cdot Q(x)
+\]
+\[
+    -2x^2 + x - 2 = Ax(x-1) + B(x-1) + Cx^2
+\]
+\[
+    -2x^2 + x - 2 = Ax^2 - Ax + Bx - B + Cx^2
+\]
+\[
+    -2x^2 + x - 2 = (A+C)x^2 + (-A+B)x - B
+\]
+Kada izjednačimo koeficijente dobijamo sistem
+\[
+    \begin{array}{rcrcr}
+        A & + & C & = & -2 \\
+        -A & + & B & = & 1 \\
+        & - & B & = & -2
+    \end{array}
+    \quad \text{, odakle je } A=1, B=2 \text{ i } C=-3 \text{ i važi:}
+\]
+\begin{align*}
+    \int \frac{-2x^2 + x - 2}{x^2(x-1)} dx &= \int \left( \frac{1}{x} + \frac{2}{x^2} - \frac{3}{x-1} \right) dx = \int \frac{1}{x} dx + \int \frac{2}{x^2} dx - \int \frac{3}{x-1} dx \\
+    &= \ln|x| + 2 \int x^{-2} dx - 3 \int \frac{dx}{x-1}.
+\end{align*}
+Zatim, \(\displaystyle \int \frac{dx}{x-1} = \left( \begin{array}{l} \text{smena } t=x-1 \\ dt=dx \end{array} \right) = \int \frac{dt}{t} = \ln|t| + C = \ln|x-1| + C\)
+
+\[
+    \int x^{-2} dx = \frac{x^{-2+1}}{-2+1} + C = -\frac{1}{x} + C
+\]
+Prema tome,
+\begin{align*}
+    \int \frac{x^4 - x^3 - 2x^2 + x - 2}{x^3 - x^2} dx &= \int x dx + \int \frac{-2x^2 + x - 2}{x^2(x-1)} dx = \\
+    &= \frac{x^2}{2} + \ln|x| - \frac{2}{x} - 3\ln|x-1| + C
+\end{align*}
+
+\vspace{0.5cm}
+
+Da bismo uradili integral racionalne funkcije potrebno je da racionalnu funkciju predstavimo kao zbir prostih razlomaka i nekog polinoma.
+
+Integrali \(\displaystyle \int \frac{dx}{(x-a_i)^j}\) se rešavaju smenom \(t = x-a_i\).
+
+Integrale \(\displaystyle \int \frac{B_{i,1} x + C_{i,1}}{x^2+b_i x+c_i} dx\) i \(\displaystyle \int \frac{B_{i,j} x + C_{i,j}}{(x^2+b_i x+c_i)^j} dx\) objasnićemo na časovima vežbi.
+
+\subsection{Integracija nekih iracionalnih i trig. funkcija}
+
+\begin{itemize}
+    \item Integrali oblika \[ \int R\left(x, \sqrt[n]{\frac{ax + b}{cx + d}}\right)dx, \] gde je $R$ racionalna funkcija, se rešavaju smenom 
+    \[ t^n = \frac{ax + b}{cx + d}. \]
+    Odavde je $ax + b = t^n(cx + d)$, odnosno $(a - t^nc)x = t^nd-b$, pa je \[ x = \frac{t^nd-b}{a - t^nc}. \] Diferenciranjem 
+    dobijamo \[ dx = \frac{nt^{n-1}(ad - bc)}{(a-t^nc)^2} \;dt \] Dakle, ovom smenom dobijamo integral racionalne 
+    funkcije.
+    \item Integrali oblika \[ \int R(x, \sqrt{ax^2 + bx + c})\;dx,  \] gde je $R$ racionalna funkcija, se rešavaju Ojlerovim smenama:
+    \begin{enumerate}
+        \item Ako je $a > 0$, onda možemo uzeti smenu 
+        \[ \sqrt{ax^2 + bx + c} = \sqrt{a}x \pm t \]
+        \item Ako je $c>0$, onda možemo uzeti smenu
+        \[ \sqrt{ax^2 + bx + c} = xt \pm \sqrt{c} \]
+        \item Ako je $ax^2 + bx + c = a(x-x_1)(x-x_2), \;x_1 \neq x_2$, onda možemo uzeti smenu 
+        \[ \sqrt{ax^2 + bx + c} = t(x-x_1) \]
+    \end{enumerate}
+    Kod sve tri smene se kvadriranjem smene izrazi $x$, a zatim se izrazi $dx$.
+    \item Integrali oblika \[ \int R(\sin (x), \cos (x))\;dx, \] gde je $R$ racionalna funkcija:
+    \begin{enumerate}
+        \item Ako je $R(-\sin(x), \cos(x)) = - R(\sin(x), \cos(x))$, onda uzeti smenu \[ t = \cos(x) \]
+        \item Ako je $R(\sin(x), -\cos(x)) = - R(\sin(x), \cos(x))$, onda uzeti smenu \[ t = \sin(x) \]
+        \item Ako je $R(-\sin(x), -\cos(x)) = R(\sin(x), \cos(x))$, onda uzeti smenu \[ t = \tan(x), \]
+        pri čemu je \[ dx = \frac{dt}{1+t^2}, \;\; \cos^2(x) = \frac{1}{1+\tan^2(x)}=\frac{1}{1 + t^2}, \;\; \sin^2(x) = 1-\cos^2(x) = \frac{t^2}{1+t^2} \]
+        \item Ako nijedan od prethodna tri uslova nije ispunjen, uvek možemo koristiti univerzalnu trigonometrijsku smenu:
+        \[ t = \tan\left(\frac{x}{2}\right), \]
+        pri čemu je
+        \[ dx = \frac{2}{1+t^2} \, dt, \quad \sin x = \frac{2t}{1+t^2}, \quad \cos x = \frac{1-t^2}{1+t^2}. \]
+        Ova smena prevodi integral racionalne trigonometrijske funkcije u integral racionalne funkcije po $t$.
+    \end{enumerate}
+\end{itemize}
+
+\subsection{Neki integrali}
+\subsubsection{Stepene funkcije}
+\[
+    \begin{aligned}
+        &\int x^a\; dx = \frac{1}{a+1}x^{a+1} + C,\;\;\;a\in \mathbb{R}\setminus\{-1\},\;x>0\\[8pt]
+        &\int \frac{1}{x} \;dx = \ln |x| + C,\;\;\;x\neq 0
+    \end{aligned}
+\]
+\subsubsection{Racionalni kvadratni oblici}
+\[
+    \begin{aligned}
+        &\int \frac{1}{a^2 + x^2}\;dx = \frac{1}{a} \arctan \left(\frac{x}{a}\right) + C\\[8pt]
+        &\int \frac{1}{a^2 - x^2}\;dx = \frac{1}{2a}\ln\left|\frac{a+x}{a-x}\right| + C\\[8pt]
+    \end{aligned}
+\]
+
+
+
+\subsubsection{Iracionalni integrali (sa korenom)}
+\[
+    \begin{aligned}
+        &\int \frac{1}{\sqrt{x^2 + a^2}}\;dx = \sinh^{-1}\left(\frac{x}{a}\right) + C = \ln\left|x + \sqrt{x^2 + a^2}\right| + C, \quad a > 0\\[8pt]
+        &\int \frac{1}{\sqrt{x^2 - a^2}}\;dx = \cosh^{-1}\left(\frac{x}{a}\right) + C = \ln\left|x + \sqrt{x^2 - a^2}\right| + C, \quad |x| > a > 0\\[8pt]
+        &\int \frac{1}{\sqrt{a^2-x^2}}\;dx = \arcsin\left(\frac{x}{a}\right) + C\\[8pt]
+        &\int \sqrt{x^2+a^2}\;dx = \frac{a^2}{2}\ln\left|x+\sqrt{x^2+a^2}\right| + \frac{x}{2}\sqrt{x^2 + a^2} + C,\;\;\;a\in \mathbb{R} \\[8pt]
+        &\int \sqrt{x^2-a^2}\;dx = \frac{-a^2}{2}\ln\left|x+\sqrt{x^2 - a^2}\right| + \frac{x}{2}\sqrt{x^2 - a^2} + C,\;\;\;a\in \mathbb{R}, \;|x| \geq |a| \\[8pt]
+        &\int \sqrt{a^2-x^2}\;dx = \frac{a^2}{2}\arcsin\bigg(\frac{x}{a}\bigg) + \frac{x}{2}\sqrt{a^2-x^2} + C,\;\;\;a\in \mathbb{R}, \;|x| \leq |a|
+    \end{aligned}
+\]
+
+\subsubsection{Trigonometrijske funkcije}
+\[
+    \begin{aligned}
+        &\int \sin (x)\;dx = -\cos (x) + C\\[8pt]
+        &\int \cos(x)\;dx = \sin (x)+C\\[8pt]
+        &\int \tan(x)\; dx = -\ln\left|\cos(x)\right| + C\\[8pt]
+        &\int \cot(x) \;dx = \ln\left|\sin(x)\right| + C\\[8pt]
+        &\int \frac{1}{\sin(x)}\;dx = \ln\bigg|\tan \bigg(\frac{x}{2}\bigg)\bigg| + C\\[8pt]
+        &\int \frac{1}{\cos(x)}\;dx = \ln\bigg|\cot \bigg(\frac{\pi}{4} - \frac{x}{2}\bigg)\bigg| + C\\[8pt]
+        &\int \frac{1}{\sin^2(x)}\;dx = -\cot (x) + C,\;\;\;x \neq k\pi,\;k\in \mathbb{Z}\\[8pt]
+        &\int \frac{1}{\cos ^2 (x)}\;dx = \tan (x) + C,\;\;\;x\neq \frac{\pi}{2} + k\pi,\;k\in\mathbb{Z}
+    \end{aligned}
+\]
+
+\subsubsection{Logaritamske i eksponencijalne funkcije}
+\[
+    \begin{aligned}
+        &\int \ln|x|\;dx = x\ln|x| - x + C\\[8pt]
+        &\int e^x\;dx = e^x+C\\[8pt]
+        &\int a^x\;dx =\frac{a^x}{\ln (a)} + C,\;\;\;a>0,\;a\neq 1
+    \end{aligned}
+\]
+
+\subsubsection{Hiperboličke funkcije}
+\[
+    \begin{aligned}
+        &\int \sinh(x) \; dx = \cosh(x) + C\\[8pt]
+        &\int \cosh(x) \; dx = \sinh(x) + C
+    \end{aligned}
+\]

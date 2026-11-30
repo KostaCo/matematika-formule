@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.5.24)  30 NOV 2026 18:59
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.5.24)  30 NOV 2026 19:20
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1446,90 +1446,90 @@ Overfull \hbox (14.17603pt too wide) in paragraph at lines 7222--7224
 [][] 
  []
 
-[156] [157] [158] [159] [160] [161] [162]
-Overfull \hbox (28.3025pt too wide) detected at line 7506
+[156] (./matematicka_analiza/analiza_jedne_promenljive/neodredjeni_integral/neodredjeni_integral.tex [157] [158] [159] [160] [161] [162]
+Overfull \hbox (28.3025pt too wide) detected at line 260
 [] \OT1/cmrsrbm/m/n/12 = [] + []\OML/cmmsrbm/m/it/12 ;  A[]; s \OMS/cmsy/m/n/12 2 \U/msb/m/n/12 N\OML/cmmsrbm/m/it/12 ; \OT1/cmrsrbm/m/n/12 1 \OMS/cmsy/m/n/12 ^^T \OML/cmmsrbm/m/it/12 s \OMS/cmsy/m/n/12 ^^T \OML/cmmsrbm/m/it/12 k[]
  []
 
 
-Overfull \hbox (9.49727pt too wide) detected at line 7524
+Overfull \hbox (9.49727pt too wide) detected at line 278
 \OML/cmmsrbm/m/it/12 Q\OT1/cmrsrbm/m/n/12 (\OML/cmmsrbm/m/it/12 x\OT1/cmrsrbm/m/n/12 ) = (\OML/cmmsrbm/m/it/12 x[] \OT1/cmrsrbm/m/n/12 + \OML/cmmsrbm/m/it/12 x \OT1/cmrsrbm/m/n/12 + \OML/cmmsrbm/m/it/12 ^^L\OT1/cmrsrbm/m/n/12 )[]\OML/cmmsrbm/m/it/12 Q[]\OT1/cmrsrbm/m/n/12 (\OML/cmmsrbm/m/it/12 x\OT1/cmrsrbm/m/n/12 )\OML/cmmsrbm/m/it/12 ;  [] \OMS/cmsy/m/n/12 ^^@ \OT1/cmrsrbm/m/n/12 4\OML/cmmsrbm/m/it/12 ^^L < \OT1/cmrsrbm/m/n/12 0\OML/cmmsrbm/m/it/12 ; []x[] \OT1/cmrsrbm/m/n/12 + \OML/cmmsrbm/m/it/12 x \OT1/cmrsrbm/m/n/12 + \OML/cmmsrbm/m/it/12 ^^L[]Q[]\OT1/cmrsrbm/m/n/12 (\OML/cmmsrbm/m/it/12 x\OT1/cmrsrbm/m/n/12 )[]
  []
 
 [163] [164] [165] [166]
 Underfull \vbox (badness 3612) has occurred while \output is active []
 
- [167] [168]
-Underfull \hbox (badness 10000) in paragraph at lines 7734--7735
+ [167]) [168] (./matematicka_analiza/analiza_jedne_promenljive/odredjeni_integral/odredjeni_integral.tex
+Underfull \hbox (badness 10000) in paragraph at lines 5--6
 
  []
 
 
-Overfull \hbox (17.26128pt too wide) in paragraph at lines 7794--7796
+Overfull \hbox (17.26128pt too wide) in paragraph at lines 65--67
 \T1/cmsrbr/b/n/12 Primer: \T1/cmsrbr/m/n/12 Ne-ka je $\OT1/cmrsrbm/m/n/12 [1\OML/cmmsrbm/m/it/12 ; \OT1/cmrsrbm/m/n/12 3]$ \T1/cmsrbr/m/n/12 seg-ment. Ne-ka je $\OML/cmmsrbm/m/it/12 P \OT1/cmrsrbm/m/n/12 = \OMS/cmsy/m/n/12 f\OT1/cmrsrbm/m/n/12 1\OML/cmmsrbm/m/it/12 ; \OT1/cmrsrbm/m/n/12 1\OML/cmmsrbm/m/it/12 :\OT1/cmrsrbm/m/n/12 3\OML/cmmsrbm/m/it/12 ; \OT1/cmrsrbm/m/n/12 1\OML/cmmsrbm/m/it/12 :\OT1/cmrsrbm/m/n/12 5\OML/cmmsrbm/m/it/12 ; \OT1/cmrsrbm/m/n/12 2\OML/cmmsrbm/m/it/12 ; \OT1/cmrsrbm/m/n/12 3\OMS/cmsy/m/n/12 g$ \T1/cmsrbr/m/n/12 po-de-la i $\OML/cmmsrbm/m/it/12 ^^X \OT1/cmrsrbm/m/n/12 = \OMS/cmsy/m/n/12 f\OT1/cmrsrbm/m/n/12 1\OML/cmmsrbm/m/it/12 :\OT1/cmrsrbm/m/n/12 1\OML/cmmsrbm/m/it/12 ; \OT1/cmrsrbm/m/n/12 1\OML/cmmsrbm/m/it/12 :\OT1/cmrsrbm/m/n/12 5\OML/cmmsrbm/m/it/12 ; \OT1/cmrsrbm/m/n/12 2\OML/cmmsrbm/m/it/12 :\OT1/cmrsrbm/m/n/12 1\OML/cmmsrbm/m/it/12 ; \OT1/cmrsrbm/m/n/12 2\OML/cmmsrbm/m/it/12 :\OT1/cmrsrbm/m/n/12 5\OMS/cmsy/m/n/12 g$
  []
 
 [169] [170]
-Overfull \hbox (16.89189pt too wide) in paragraph at lines 7950--7953
+Overfull \hbox (16.89189pt too wide) in paragraph at lines 221--224
 \T1/cmsrbr/m/n/12 Neka je $\OT1/cmrsrbm/m/n/12 (\OML/cmmsrbm/m/it/12 P; ^^X\OT1/cmrsrbm/m/n/12 )$ \T1/cmsrbr/m/n/12 pro-i-zvolj-na po-de-la seg-men-ta $\OT1/cmrsrbm/m/n/12 [\OML/cmmsrbm/m/it/12 a; b\OT1/cmrsrbm/m/n/12 ]$ \T1/cmsrbr/m/n/12 sa iza-bra-nim ta£-ka-ma, $\OML/cmmsrbm/m/it/12 P \OT1/cmrsrbm/m/n/12 = \OMS/cmsy/m/n/12 f\OML/cmmsrbm/m/it/12 x[]; x[]; [] ; x[]\OMS/cmsy/m/n/12 g$
  []
 
 [171] [172]
-Overfull \hbox (16.66423pt too wide) in paragraph at lines 8052--8054
+Overfull \hbox (16.66423pt too wide) in paragraph at lines 323--325
 [][]\T1/cmsrbr/b/n/12 Definicija 14.6.3. []\T1/cmsrbr/m/it/12 Ne-ka je $\OML/cmmsrbm/m/it/12 f \OT1/cmrsrbm/m/n/12 : [\OML/cmmsrbm/m/it/12 a; b\OT1/cmrsrbm/m/n/12 ] \OMS/cmsy/m/n/12 ! \U/msb/m/n/12 R$ \T1/cmsrbr/m/it/12 ogra-ni-£e-na funk-ci-ja i ne-ka je $\OML/cmmsrbm/m/it/12 P \OT1/cmrsrbm/m/n/12 = \OMS/cmsy/m/n/12 f\OML/cmmsrbm/m/it/12 x[]; x[]; [] ; x[]\OMS/cmsy/m/n/12 g$
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 8150--8152
+Underfull \hbox (badness 10000) in paragraph at lines 421--423
 
  []
 
 [173] [174]
-Overfull \hbox (2.36159pt too wide) detected at line 8195
+Overfull \hbox (2.36159pt too wide) detected at line 466
 \OML/cmmsrbm/m/it/12 m\OT1/cmrsrbm/m/n/12 (\OML/cmmsrbm/m/it/12 b \OMS/cmsy/m/n/12 ^^@ \OML/cmmsrbm/m/it/12 a\OT1/cmrsrbm/m/n/12 ) = [] \OML/cmmsrbm/m/it/12 m\OT1/cmrsrbm/m/n/12 ^^A\OML/cmmsrbm/m/it/12 x[] \OMS/cmsy/m/n/12 ^^T [] ^^T [] ^^T [] ^^T [] \OML/cmmsrbm/m/it/12 M\OT1/cmrsrbm/m/n/12 ^^A\OML/cmmsrbm/m/it/12 x[] \OT1/cmrsrbm/m/n/12 = \OML/cmmsrbm/m/it/12 M\OT1/cmrsrbm/m/n/12 (\OML/cmmsrbm/m/it/12 b \OMS/cmsy/m/n/12 ^^@ \OML/cmmsrbm/m/it/12 a\OT1/cmrsrbm/m/n/12 )
  []
 
 [175]
-Overfull \hbox (12.69812pt too wide) detected at line 8389
+Overfull \hbox (12.69812pt too wide) detected at line 660
 \OT1/cmrsrbm/m/n/12 (\OMS/cmsy/m/n/12 8\OML/cmmsrbm/m/it/12 " > \OT1/cmrsrbm/m/n/12 0)(\OMS/cmsy/m/n/12 9\OML/cmmsrbm/m/it/12 ^^N > \OT1/cmrsrbm/m/n/12 0)(\OMS/cmsy/m/n/12 8\OML/cmmsrbm/m/it/12 P[]; P[]\OT1/cmrsrbm/m/n/12 )(\OML/cmmsrbm/m/it/12 ^^U\OT1/cmrsrbm/m/n/12 (\OML/cmmsrbm/m/it/12 P[]\OT1/cmrsrbm/m/n/12 ) \OML/cmmsrbm/m/it/12 < ^^N; ^^U\OT1/cmrsrbm/m/n/12 (\OML/cmmsrbm/m/it/12 P[]\OT1/cmrsrbm/m/n/12 ) \OML/cmmsrbm/m/it/12 < ^^N  \OT1/cmrsrbm/m/n/12 =[]\OMS/cmsy/m/n/12 )  j\OML/cmmsrbm/m/it/12 ^^[\OT1/cmrsrbm/m/n/12 (\OML/cmmsrbm/m/it/12 f; P[]; ^^X[]\OT1/cmrsrbm/m/n/12 ) \OMS/cmsy/m/n/12 ^^@ \OML/cmmsrbm/m/it/12 ^^[\OT1/cmrsrbm/m/n/12 (\OML/cmmsrbm/m/it/12 f; P[]; ^^X[]\OT1/cmrsrbm/m/n/12 )\OMS/cmsy/m/n/12 j \OML/cmmsrbm/m/it/12 < "\OT1/cmrsrbm/m/n/12 )
  []
 
 [176]
-Underfull \hbox (badness 10000) in paragraph at lines 8423--8424
+Underfull \hbox (badness 10000) in paragraph at lines 694--695
 
  []
 
 [177] [178] [179] [180] [181] [182] [183] [184] [185] [186] [187]
-Overfull \hbox (5.84877pt too wide) detected at line 9083
+Overfull \hbox (5.84877pt too wide) detected at line 1354
 \OMS/cmsy/m/n/12 j\OT1/cmrsrbm/m/n/12 ^^H(\OML/cmmsrbm/m/it/12 x\OT1/cmrsrbm/m/n/12 ) \OMS/cmsy/m/n/12 ^^@ \OT1/cmrsrbm/m/n/12 ^^H(\OML/cmmsrbm/m/it/12 x[]\OT1/cmrsrbm/m/n/12 )\OMS/cmsy/m/n/12 j \OT1/cmrsrbm/m/n/12 = [] = [] [] \OML/cmmsrbm/m/it/12 M \OMS/cmsy/m/n/12 ^^A j\OML/cmmsrbm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OML/cmmsrbm/m/it/12 x[]\OMS/cmsy/m/n/12 j\OML/cmmsrbm/m/it/12 ;
  []
 
 [188] [189] [190] [191]
-Underfull \hbox (badness 10000) in paragraph at lines 9320--9321
+Underfull \hbox (badness 10000) in paragraph at lines 1591--1592
 
  []
 
 [192] [193]
-Overfull \hbox (14.25807pt too wide) detected at line 9425
+Overfull \hbox (14.25807pt too wide) detected at line 1696
 \OML/cmmsrbm/m/it/12 I \OT1/cmrsrbm/m/n/12 = [][] \OML/cmmsrbm/m/it/12 f\OT1/cmrsrbm/m/n/12 (\OML/cmmsrbm/m/it/12 x\OT1/cmrsrbm/m/n/12 ) \OML/cmmsrbm/m/it/12 dx \OT1/cmrsrbm/m/n/12 = [][] \OML/cmmsrbm/m/it/12 f\OT1/cmrsrbm/m/n/12 (\OML/cmmsrbm/m/it/12 x\OT1/cmrsrbm/m/n/12 ) \OML/cmmsrbm/m/it/12 dx \OT1/cmrsrbm/m/n/12 + [][] \OML/cmmsrbm/m/it/12 f\OT1/cmrsrbm/m/n/12 (\OML/cmmsrbm/m/it/12 x\OT1/cmrsrbm/m/n/12 ) \OML/cmmsrbm/m/it/12 dx \OT1/cmrsrbm/m/n/12 = []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 9445--9446
+Underfull \hbox (badness 10000) in paragraph at lines 1716--1717
 
  []
 
 [194]
-Overfull \hbox (36.68121pt too wide) detected at line 9532
+Overfull \hbox (36.68121pt too wide) detected at line 1803
 []
  []
 
 [195]
-Overfull \hbox (29.56628pt too wide) detected at line 9536
+Overfull \hbox (29.56628pt too wide) detected at line 1807
 []
  []
 
-[196] [197
+) [196] [197
 
 ]
 Glava 15.
@@ -1543,7 +1543,7 @@ Glava 16.
 Glava 17.
 [200
 
-] [201
+] (./literatura/literatura.tex) [201
 
 ] (./matematika.aux)
  ***********
@@ -1554,18 +1554,18 @@ Package rerunfilecheck Info: File `matematika.out' has not changed.
 (rerunfilecheck)             Checksum: B87921B37BB6C1EA77EDCF444A10CEB2;52334.
  ) 
 Here is how much of TeX's memory you used:
- 33699 strings out of 467533
- 616081 string characters out of 5422138
+ 33722 strings out of 467533
+ 617403 string characters out of 5422138
  1085593 words of memory out of 5000000
- 60869 multiletter control sequences out of 15000+600000
+ 60879 multiletter control sequences out of 15000+600000
  702989 words of font info for 140 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  102i,19n,107p,776b,1061s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cmsrb/cmsrbrb.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cmsrb/cmsrbri.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cmsrb/cmsrbrr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cmsrb/cmsrbrx.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on matematika.pdf (201 pages, 1634878 bytes).
+Output written on matematika.pdf (201 pages, 1634965 bytes).
 PDF statistics:
- 3397 PDF objects out of 3580 (max. 8388607)
- 3108 compressed objects within 32 object streams
- 1220 named destinations out of 1440 (max. 500000)
+ 3398 PDF objects out of 3580 (max. 8388607)
+ 3109 compressed objects within 32 object streams
+ 1221 named destinations out of 1440 (max. 500000)
  2126 words of extra memory for PDF output out of 10000 (max. 10000000)
 

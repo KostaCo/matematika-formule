@@ -483,8 +483,17 @@ INPUT ./slike/Mittelwertsatz6.svg.png
 INPUT ./slike/Mittelwertsatz6.svg.png
 INPUT ./slike/Mittelwertsatz6.svg.png
 INPUT ./slike/Mittelwertsatz6.svg.png
+INPUT ./matematicka_analiza/analiza_jedne_promenljive/neodredjeni_integral/neodredjeni_integral.tex
+INPUT ./matematicka_analiza/analiza_jedne_promenljive/neodredjeni_integral/neodredjeni_integral.tex
+INPUT matematicka_analiza/analiza_jedne_promenljive/neodredjeni_integral/neodredjeni_integral.tex
+INPUT ./matematicka_analiza/analiza_jedne_promenljive/odredjeni_integral/odredjeni_integral.tex
+INPUT ./matematicka_analiza/analiza_jedne_promenljive/odredjeni_integral/odredjeni_integral.tex
+INPUT matematicka_analiza/analiza_jedne_promenljive/odredjeni_integral/odredjeni_integral.tex
 INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/cmsrb/t1cmsrbrr.vf
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cmsrb/t1cmsrbrr-base.tfm
+INPUT ./literatura/literatura.tex
+INPUT ./literatura/literatura.tex
+INPUT literatura/literatura.tex
 INPUT matematika.aux
 INPUT ./matematika.out
 INPUT ./matematika.out
