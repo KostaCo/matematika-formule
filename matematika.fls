@@ -483,11 +483,14 @@ INPUT ./slike/Mittelwertsatz6.svg.png
 INPUT ./slike/Mittelwertsatz6.svg.png
 INPUT ./slike/Mittelwertsatz6.svg.png
 INPUT ./slike/Mittelwertsatz6.svg.png
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/cmsrb/t1cmsrbrr.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cmsrb/t1cmsrbrr-base.tfm
 INPUT matematika.aux
 INPUT ./matematika.out
 INPUT ./matematika.out
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb

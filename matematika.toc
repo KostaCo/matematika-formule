@@ -271,9 +271,17 @@
 \contentsline {subsubsection}{Hiperboličke funkcije}{168}{subsection.14.5.5}%
 \contentsline {section}{\numberline {14.6}Određeni integral}{169}{section.14.6}%
 \contentsline {subsection}{\numberline {14.6.1}Pojam Rimanovog integrala}{169}{subsection.14.6.1}%
-\contentsline {subsection}{\numberline {14.6.2}Darbuov integral}{172}{subsection.14.6.2}%
-\contentsline {subsection}{\numberline {14.6.3}Integrabilnost nekih klasa funkcija}{176}{subsection.14.6.3}%
-\contentsline {part}{V\hspace {1em}Primenjena matematika}{181}{part.5}%
-\contentsline {chapter}{\numberline {15}Verovatnoća}{182}{chapter.15}%
-\contentsline {chapter}{\numberline {16}Statistika}{183}{chapter.16}%
-\contentsline {chapter}{\numberline {17}Numerička analiza}{184}{chapter.17}%
+\contentsline {subsection}{\numberline {14.6.2}Darbuov integral}{173}{subsection.14.6.2}%
+\contentsline {subsection}{\numberline {14.6.3}Integrabilnost nekih klasa funkcija}{178}{subsection.14.6.3}%
+\contentsline {subsection}{\numberline {14.6.4}Svojstva integrala}{182}{subsection.14.6.4}%
+\contentsline {subsection}{\numberline {14.6.5}Monotonost i procena integrala}{184}{subsection.14.6.5}%
+\contentsline {subsection}{\numberline {14.6.6}Prva teorema o srednjoj vrednosti}{185}{subsection.14.6.6}%
+\contentsline {subsection}{\numberline {14.6.7}Veza između određenog integrala i izvoda}{187}{subsection.14.6.7}%
+\contentsline {subsubsection}{Funkcija površine}{187}{subsection.14.6.7}%
+\contentsline {subsection}{\numberline {14.6.8}Parcijalna integracija kod određenog integrala}{190}{subsection.14.6.8}%
+\contentsline {subsection}{\numberline {14.6.9}Druga teorema o srednjoj vrednosti}{190}{subsection.14.6.9}%
+\contentsline {subsection}{\numberline {14.6.10}Smena promenljive kod određenog integrala}{192}{subsection.14.6.10}%
+\contentsline {part}{V\hspace {1em}Primenjena matematika}{197}{part.5}%
+\contentsline {chapter}{\numberline {15}Verovatnoća}{198}{chapter.15}%
+\contentsline {chapter}{\numberline {16}Statistika}{199}{chapter.16}%
+\contentsline {chapter}{\numberline {17}Numerička analiza}{200}{chapter.17}%
