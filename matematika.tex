@@ -7014,6 +7014,27 @@ Pokazuje se da ekscentricitet određuje tip konike, tj. konika je
 \end{itemize}
 Pri tome je žiža kruga njegov centar, a direktrisa je "beskonačno daleka prava".
 
+\subsection{Elipsa}
+
+\subsection{Hiperbola}
+
+\subsection{Parabola}
+
+\newpage
+\section{Krive drugog reda}
+
+\subsection{Svođenje krive drugog reda na kanonski oblik}
+Opšta jednačina: $$ax^2 + 2bxy + cy^2 + dx + ey + f = 0 \iff \mathbf{x}^T A \mathbf{x} + \mathbf{k}^T \mathbf{x} + f = 0,$$ gde je $$A = \begin{pmatrix} a & b \\ b & c \end{pmatrix}.$$
+
+\begin{enumerate}
+    \item \textbf{Sopstvene vrednosti:} $\det(A - \lambda I) = 0 \implies \lambda_1, \lambda_2$. \\
+    ($\lambda_1 \lambda_2 > 0$: elipsa; \quad $\lambda_1 \lambda_2 < 0$: hiperbola; \quad $\lambda_1 \lambda_2 = 0$: parabola).
+    \item \textbf{Ortonormirani sopstveni vektori:} $(A - \lambda_i I)\mathbf{v}_i = \mathbf{0}$, $\mathbf{u}_i = \frac{\mathbf{v}_i}{\|\mathbf{v}_i\|}$.
+    \item \textbf{Matrica rotacije:} $Q = \begin{pmatrix} \mathbf{u}_1 & \mathbf{u}_2 \end{pmatrix}$ bira se tako da važi $\det Q = +1$.
+    \item \textbf{Rotacija:} $\mathbf{x} = Q\mathbf{x}' \implies \lambda_1 (x')^2 + \lambda_2 (y')^2 + (\mathbf{k}^T Q)\mathbf{x}' + f = 0$.
+    \item \textbf{Translacija:} Dopunjavanjem do potpunog kvadrata dobija se kanonski oblik.
+\end{enumerate}
+
 \newpage
 
 \section{Analitička geometrija u $\mathbb{R}^n$}

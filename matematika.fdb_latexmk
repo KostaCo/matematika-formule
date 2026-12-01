@@ -1,7 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1796062840.2801 "/home/kosta/Projects/matematika-formule/matematika.tex" "matematika.pdf" "matematika" 1796062844.23069 0
+["pdflatex"] 1796136592.32236 "/home/kosta/Projects/matematika-formule/matematika.tex" "matematika.pdf" "matematika" 1796136596.65765 0
   "/etc/texmf/web2c/texmf.cnf" 1779652215.19533 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/kosta/Projects/matematika-formule/matematika.tex" 1796062840.10947 340389 899de4e7fbdb3947d07a46f626f926c3 ""
+  "/home/kosta/Projects/matematika-formule/matematika.tex" 1796136592.04523 341531 1b1cc4bd68b024abcfb629fb67cccfbc ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cmsrb/cmsrbt1.enc" 1586730458 2157 57b150f99c9d61d6c444b4cace336027 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cmsrb/cmsrbts1.enc" 1586730458 2739 09dbe67a27d855e4d39579aa6d913f4e ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -45,6 +45,7 @@
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cmsrb/ts1cmsrbrr-base.tfm" 1586730458 1428 f1e822d296e43ae7f2718d98f52843d2 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cmsrb/ts1cmsrbrr.tfm" 1586730458 1476 bf693a701d454aac525f43c9cabb1baa ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb" 1248133631 34811 78b52f49e893bcba91bd7581cdc144c0 ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb" 1248133631 32166 b0c356b15f19587482a9217ce1d8fa67 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1248133631 30251 6afa5cb1d0204815a708a080681d4674 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1248133631 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb" 1248133631 37166 8ab3487cbe3ab49ebce74c29ea2418db ""
@@ -241,10 +242,10 @@
   "literatura/literatura.tex" 1796062527.29378 1306 91a51f226247c3657ed8235e9d0dbc88 ""
   "matematicka_analiza/analiza_jedne_promenljive/neodredjeni_integral/neodredjeni_integral.tex" 1796062826.66233 25065 5ed037604cbbf6a84e1fa530f061ffdc ""
   "matematicka_analiza/analiza_jedne_promenljive/odredjeni_integral/odredjeni_integral.tex" 1796062702.72637 83539 86a8821a76bb70d002c98b903500d20f ""
-  "matematika.aux" 1796062844.1236 49853 2a85e1b2ddbb0f5e448f08c9cb071f40 "pdflatex"
-  "matematika.out" 1796062844.12725 52334 b87921b37bb6c1ea77edcf444a10ceb2 "pdflatex"
-  "matematika.tex" 1796062840.10947 340389 899de4e7fbdb3947d07a46f626f926c3 ""
-  "matematika.toc" 1796062844.12782 27433 382818ea7e7f0f72e95a361a35c302a8 "pdflatex"
+  "matematika.aux" 1796136596.55693 50503 ded124e05a0c2d615e10a88d7062822d "pdflatex"
+  "matematika.out" 1796136596.56054 53099 ca6cd1597475681d12db227e30ea5f8d "pdflatex"
+  "matematika.tex" 1796136592.04523 341531 1b1cc4bd68b024abcfb629fb67cccfbc ""
+  "matematika.toc" 1796136596.5611 27878 beb36526ed221533f834ddb869d7ac5e "pdflatex"
   "slike/Mittelwertsatz6.svg.png" 1783337122.88671 126270 22f4e7dd1b9fe7c29ce41cb8bb81359b ""
   "slike/konike.png" 1791975638.75916 188029 43bd2190cb005b01442190b6a2473ec9 ""
   "slike/kruzniKonus.png" 1791975085.21144 114266 b3321344e6b3186ca8acb4deb2a07f82 ""
