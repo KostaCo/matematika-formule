@@ -1830,3 +1830,628 @@ Geometrijska interpretacija:
     \draw[->, thick, blue] (1.3, -1.2) -- node[below] {$+T$} (7.5832, -1.2);
 \end{tikzpicture}
 \end{center}
+
+
+
+
+
+
+
+\section{Primena integrala}
+\subsection{Površina ravnih likova}
+
+Neka je $f \in C[a, b]$ nenegativna funkcija. Tada je $f$ Riman-integrabilna i
+\[
+    I = \int_a^b f(x) \, dx = \inf_P S(f, P) = \sup_P s(f, P),
+\]
+odnosno za svako $\varepsilon > 0$ postoji $\delta > 0$ tako da za svaku podelu $P$
+\[
+    \lambda(P) < \delta \implies |S(f, P) - s(f, P)| < \varepsilon.
+\]
+
+\begin{center}
+\begin{tikzpicture}[
+    xscale=0.58, yscale=0.72,
+    declare function={
+        f(\x) = 1.6 + 2.4*exp(-((\x-3.3)/1.8)^2) - 0.3*exp(-((\x-6.5)/1.2)^2) + 0.08*\x;
+    }
+]
+
+% ================= GORNJI GRAFIK (GORNJA SUMA) =================
+\draw[->, thick] (-1.0, 0) -- (10.8, 0) node[right] {$x$};
+\draw[->, thick] (-0.6, -0.3) -- (-0.6, 4.7) node[above] {$y$};
+\node[below] at (0, -0.1) {$a$};
+\node[below] at (10, -0.1) {$b$};
+
+% Opisani pravougaonici i isprekidane ivice do visine \yMax
+\def\prevx{0}
+\foreach \x [count=\i] in {0.8, 1.6, 2.4, 3.4, 4.6, 6.0, 7.4, 8.6, 10} {
+    \pgfmathsetmacro{\yA}{f(\prevx)}
+    \pgfmathsetmacro{\yB}{f(\x)}
+    \pgfmathsetmacro{\yMax}{max(\yA,\yB)}
+    \ifnum\i=4 \pgfmathsetmacro{\yMax}{f(3.3)} \fi
+
+    \draw[thick] (\prevx, \yMax) -- (\x, \yMax);
+    \draw[densely dashed] (\prevx, 0) -- (\prevx, \yMax);
+    \draw[densely dashed] (\x, 0) -- (\x, \yMax);
+
+    \xdef\prevx{\x}
+}
+
+% Kriva funkcije
+\draw[very thick, domain=0:10, samples=100, smooth] plot (\x, {f(\x)});
+
+% Formula i tekst (gore desno)
+\node[anchor=west, align=left] at (11.5, 2.6) {
+    $\displaystyle S(f, P) = \sum_{i=1}^{n} \sup_{x \in [x_{i-1}, x_i]} f(x) \cdot (x_i - x_{i-1})$ \\[8pt]
+    je zbir površina opisanih pravougaonika
+};
+
+
+% ================= DONJI GRAFIK (DONJA SUMA) =================
+\def\ybase{-5.8}
+
+\draw[->, thick] (-1.0, \ybase) -- (10.8, \ybase) node[right] {$x$};
+\draw[->, thick] (-0.6, \ybase-0.3) -- (-0.6, \ybase+4.3);
+\node[left] at (-0.6, \ybase+4.1) {$y$};
+\node[below] at (0, \ybase-0.1) {$a$};
+\node[below] at (10, \ybase-0.1) {$b$};
+
+% Upisani pravougaonici i isprekidane ivice do visine \yMin
+\def\prevx{0}
+\foreach \x [count=\i] in {0.8, 1.6, 2.4, 3.4, 4.6, 6.0, 7.4, 8.6, 10} {
+    \pgfmathsetmacro{\yA}{f(\prevx)}
+    \pgfmathsetmacro{\yB}{f(\x)}
+    \pgfmathsetmacro{\yMin}{min(\yA,\yB)}
+    \ifnum\i=7 \pgfmathsetmacro{\yMin}{f(6.5)} \fi
+
+    \draw[thick] (\prevx, \yMin+\ybase) -- (\x, \yMin+\ybase);
+    \draw[densely dashed] (\prevx, \ybase) -- (\prevx, \yMin+\ybase);
+    \draw[densely dashed] (\x, \ybase) -- (\x, \yMin+\ybase);
+
+    \xdef\prevx{\x}
+}
+
+% Kriva funkcije
+\draw[very thick, domain=0:10, samples=100, smooth] plot (\x, {f(\x)+\ybase});
+
+% Formula i tekst (dole desno)
+\node[anchor=west, align=left] at (11.5, \ybase+2.6) {
+    $\displaystyle s(f, P) = \sum_{i=1}^{n} \inf_{x \in [x_{i-1}, x_i]} f(x) \cdot (x_i - x_{i-1})$ \\[8pt]
+    je zbir površina upisanih pravougaonika
+};
+
+\end{tikzpicture}
+\end{center}
+
+Zbog integrabilnosti funkcije $f$ imamo da je površina oblasti ograničene grafikom funkcije, $x$-osom i pravama $x = a$, $x = b$ (krivolinijski trapez) jednaka
+\[
+    \boxed{P = \inf_P S(f, P) = \sup_P s(f, P) = \int_a^b f(x) \, dx.}
+\]
+
+\vspace{0.5cm}
+\noindent \textbf{Primer:} Izračunati površinu polukruga poluprečnika $r$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+    \fill[gray!25] (-1.5, 0) -- plot[domain=180:0, smooth] ({1.5*cos(\x)}, {1.5*sin(\x)}) -- cycle;
+    \draw[thick, domain=180:0, smooth] plot ({1.5*cos(\x)}, {1.5*sin(\x)});
+    \draw[->, thick] (-2.0, 0) -- (2.0, 0) node[right] {$x$};
+    \draw[->, thick] (0, -0.5) -- (0, 2.0) node[above] {$y$};
+    \node[below] at (-1.5, 0) {$-r$};
+    \node[below] at (1.5, 0) {$r$};
+    \node at (-0.75, 0.65) {$P$};
+\end{tikzpicture}
+\end{center}
+
+Iz $x^2 + y^2 = r^2$, za $y \ge 0$ sledi $y = \sqrt{r^2 - x^2}$.
+\begin{align*}
+    P &= \int_{-r}^{r} \sqrt{r^2 - x^2} \, dx
+    = \left(
+        \begin{aligned}
+            &x = r \sin t \\
+            &x = -r \implies t = -\frac{\pi}{2}, \quad x = r \implies t = \frac{\pi}{2}
+        \end{aligned}
+    \right) \\
+    &= \int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} \sqrt{r^2 \cos^2 t} \cdot r \cos t \, dt
+    = r^2 \int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} \cos^2 t \, dt \\
+    &= r^2 \left( \frac{1}{2} \int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} (1 + \cos 2t) \, dt \right)
+    = \frac{r^2}{2} \left( \pi + \int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} \cos 2t \, dt \right)
+    = \left(
+        \begin{aligned}
+            &u = 2t \\
+            &du = 2\,dt
+        \end{aligned}
+    \right) \\
+    &= \frac{r^2}{2} \left( \pi + \frac{1}{2} \int_{-\pi}^{\pi} \cos u \, du \right)
+    = \frac{r^2}{2} \pi.
+\end{align*}
+Površina kruga je $r^2 \pi$.
+
+\vspace{0.5cm}
+Ako $f \in C[a, b]$ nije pozitivna ($f(x) \le 0$ za svako $x \in [a, b]$), onda je
+\[
+    \int_a^b f(x) \, dx = -P.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+    \draw[->, thick] (-0.5, 0) -- (3.3, 0) node[right] {$x$};
+    \draw[->, thick] (0, -1.6) -- (0, 0.8) node[above] {$y$};
+    
+    \fill[gray!25] (0.8, 0) -- plot[domain=0.8:2.5, smooth, variable=\x] ({\x}, {-0.35 - 0.5*sin((\x-0.8)*180/1.7)}) -- (2.5, 0) -- cycle;
+    \draw[thick, domain=0.8:2.5, smooth, variable=\x] plot ({\x}, {-0.35 - 0.5*sin((\x-0.8)*180/1.7)}) node[below right] {$f$};
+    
+    \draw[dashed] (0.8, 0) -- (0.8, -0.35);
+    \draw[dashed] (2.5, 0) -- (2.5, -0.35);
+    
+    \node[above] at (0.8, 0) {$a$};
+    \node[above] at (2.5, 0) {$b$};
+    \node at (1.65, -0.45) {$P$};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+
+\noindent \textbf{Posledica:} Neka su $f, g \in C[a, b]$ takve da je $g(x) \le f(x)$ za svako $x \in [a, b]$. Površina dela ravni ograničenog graficima funkcija $f$ i $g$ i pravama $x = a$, $x = b$ jednaka je
+\[
+    P = \int_a^b \big(f(x) - g(x)\big) \, dx.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+    
+    \draw[->, thick] (0, -1.3) -- (0, 2.3) node[above] {$y$};
+    
+    \def\fa#1{1.2 + 0.55*sin((#1-0.8)*180/1.8) + 0.15*(#1-0.8)}
+    \def\ga#1{-0.4 + 0.35*cos((#1-0.8)*180/1.8)}
+    
+    \fill[gray!25] plot[domain=0.8:2.6, smooth, variable=\x] ({\x}, {\fa{\x}}) -- plot[domain=2.6:0.8, smooth, variable=\x] ({\x}, {\ga{\x}}) -- cycle;
+    
+    \draw[thick, domain=0.6:2.8, smooth, variable=\x] plot ({\x}, {\fa{\x}}) node[above right] {$f(x)$};
+    \draw[thick, domain=0.6:2.8, smooth, variable=\x] plot ({\x}, {\ga{\x}}) node[below right] {$g(x)$};
+    
+    \draw[dashed] (0.8, {\ga{0.8}}) -- (0.8, {\fa{0.8}});
+    \draw[dashed] (2.6, {\ga{2.6}}) -- (2.6, {\fa{2.6}});
+    
+    \node[below left] at (0.8, 0) {$a$};
+    \node[below right] at (2.6, 0) {$b$};
+    \node at (1.7, 0.75) {$P$};
+
+    \draw[->, thick] (-0.4, 0) -- (3.5, 0) node[right] {$x$};
+\end{tikzpicture}
+\end{center}
+
+Ako je kriva data u parametarskom obliku $x = x(t)$, $y = y(t)$, $t \in [\alpha, \beta]$, onda se može dokazati da je (za $y(t) \ge 0$ i $x'(t) \ge 0$)
+\[
+    P = \int_{\alpha}^{\beta} y(t) \, x'(t) \, dt.
+\]
+
+\subsection{Dužina krive}
+
+Neka je $f: [a, b] \to \mathbb{R}$ neprekidno diferencijabilna.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+    \draw[->, thick] (-0.3, 0) -- (4.5, 0) node[right] {$x$};
+    \draw[->, thick] (0, -0.2) -- (0, 2.3) node[above] {$y$};
+    
+    \def\curv#1{1.1 + 0.75*sin((#1-0.6)*180/3.2) + 0.15*(#1-0.6)}
+    \draw[very thick, domain=0.4:4.0, smooth, variable=\x] plot ({\x}, {\curv{\x}});
+    
+    % Izlomljena linija
+    \draw[thick] (0.6, {\curv{0.6}}) -- (1.4, {\curv{1.4}}) -- (2.2, {\curv{2.2}}) -- (3.0, {\curv{3.0}}) -- (3.8, {\curv{3.8}});
+    
+    \foreach \xk in {0.6, 1.4, 2.2, 3.0, 3.8} {
+        \draw[dashed] (\xk, 0) -- (\xk, {\curv{\xk}});
+    }
+    
+    \node[below] at (0.6, 0) {$a$};
+    \node[below] at (3.8, 0) {$b$};
+    
+    \node[right, align=left] at (5, 1.15) {
+        Intuitivno je očekivati da \\
+        je dužina krive granična \\
+        vrednost dužina izlomljenih \\
+        linija
+    };
+\end{tikzpicture}
+\end{center}
+
+Neka je $P = \{x_0, x_1, \dots, x_n\}$ podela segmenta $[a, b]$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+    \draw[thick] (0, 0) -- (2.6, 1.1);
+    \fill (0, 0) circle (1.5pt) node[below] {$(x_{k-1}, f(x_{k-1}))$};
+    \fill (2.6, 1.1) circle (1.5pt) node[above right] {$(x_k, f(x_k))$};
+\end{tikzpicture}
+\end{center}
+
+Dužina jedne duži je
+\[
+    \sqrt{(x_k - x_{k-1})^2 + \big(f(x_k) - f(x_{k-1})\big)^2},
+\]
+a dužina izlomljene linije je
+\begin{align*}
+    \sum_{i=1}^n \sqrt{(x_i - x_{i-1})^2 + \big(f(x_i) - f(x_{i-1})\big)^2}
+    &= \sum_{i=1}^n \sqrt{1 + \frac{\big(f(x_i) - f(x_{i-1})\big)^2}{(x_i - x_{i-1})^2}} \, (x_i - x_{i-1}).
+\end{align*}
+
+S obzirom na to da je $f$ neprekidna na $[x_{i-1}, x_i]$ i diferencijabilna na $(x_{i-1}, x_i)$, na osnovu Lagranžove teoreme postoje $c_i \in (x_{i-1}, x_i)$ tako da je
+\[
+    f'(c_i) = \frac{f(x_i) - f(x_{i-1})}{x_i - x_{i-1}},
+\]
+a odatle je dužina izlomljene linije jednaka
+\[
+    \sum_{i=1}^n \sqrt{1 + \big(f'(c_i)\big)^2} \, (x_i - x_{i-1}).
+\]
+
+Posmatrajmo graničnu vrednost
+\[
+    A = \lim_{\lambda(P) \to 0} \sum_{i=1}^n \sqrt{1 + \big(f'(\xi_i)\big)^2} \, (x_i - x_{i-1}) \quad (\xi_i \text{ proizvoljan izbor tačaka}).
+\]
+
+Znamo da je funkcija $\sqrt{1 + \big(f'(x)\big)^2}$ neprekidna, a odatle i Riman-integrabilna, pa (nezavisno od izbora tačaka $\xi_i$) važi
+\[
+    A = \int_a^b \sqrt{1 + \big(f'(x)\big)^2} \, dx \quad \left( = \lim_{\lambda(P) \to 0} \sum_{i=1}^n \sqrt{1 + \big(f'(c_i)\big)^2} \, (x_i - x_{i-1}) \right).
+\]
+Dakle, dužina krive je
+\[
+    L = A = \int_a^b \sqrt{1 + \big(f'(x)\big)^2} \, dx.
+\]
+
+Neka je funkcija $f: [a, b] \to \mathbb{R}$ data u parametarskom obliku
+\[
+    f: \; x = x(t), \; y = y(t), \quad t \in [\alpha, \beta], \quad x, y \in C^1[\alpha, \beta]
+\]
+(sa $x'(t) > 0$). Dužina krive (grafik funkcije $f$) je
+\[
+    L = \int_{\alpha}^{\beta} \sqrt{1 + \left(\frac{y'(t)}{x'(t)}\right)^2} \, x'(t) \, dt
+    = \int_{\alpha}^{\beta} \sqrt{x'(t)^2 + y'(t)^2} \, dt
+    \qquad \left( \frac{dy}{dx} = \frac{\frac{dy}{dt}}{\frac{dx}{dt}} = \frac{y'(t)}{x'(t)} \right).
+\]
+
+\vspace{0.5cm}
+\noindent \textbf{Primer:} Izračunati dužinu polukružnice poluprečnika $r$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+    \draw[thick, domain=180:0, smooth] plot ({1.5*cos(\x)}, {1.5*sin(\x)});
+    \draw[->, thick] (-2.0, 0) -- (2.0, 0) node[right] {$x$};
+    \draw[->, thick] (0, -0.5) -- (0, 2.0) node[above] {$y$};
+    \node[below] at (-1.5, 0) {$-r$};
+    \node[below] at (1.5, 0) {$r$};
+\end{tikzpicture}
+\end{center}
+
+Za $f(x) = \sqrt{r^2 - x^2}$ imamo $f'(x) = \frac{-2x}{2\sqrt{r^2 - x^2}} = -\frac{x}{\sqrt{r^2 - x^2}}$, pa je
+\begin{align*}
+    L &= \int_{-r}^{r} \sqrt{1 + \frac{x^2}{r^2 - x^2}} \, dx
+    = \int_{-r}^{r} \frac{r}{\sqrt{r^2 - x^2}} \, dx \\
+    &= \left. r \arcsin \frac{x}{r} \right|_{-r}^{r}
+    = r \left( \frac{\pi}{2} - \left(-\frac{\pi}{2}\right) \right) = r\pi.
+\end{align*}
+
+\newpage
+\subsection{Zapremina obrtnih tela}
+
+Neka je $f \in C[a, b]$ pozitivna funkcija.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+    \draw[->, thick] (-0.3, 0) -- (3.3, 0) node[right] {$x$};
+    \draw[->, thick] (0, -0.3) -- (0, 2.2) node[above] {$y$};
+    
+    \draw[very thick, domain=0.6:2.6, smooth, variable=\x] plot ({\x}, {0.7 + 0.55*(\x-0.6)});
+    \draw[dashed] (0.6, 0) -- (0.6, 0.7);
+    \draw[dashed] (2.6, 0) -- (2.6, 1.8);
+    
+    \node[below] at (0.6, 0) {$a$};
+    \node[above left] at (0.6, 0.7) {$D$};
+    \node[above right] at (0.6, 0) {$A$};
+    \node[below] at (2.6, 0) {$b$};
+    \node[above right] at (2.6, 0) {$B$};
+    \node[above right] at (2.6, 1.8) {$C$};
+\end{tikzpicture}
+\end{center}
+
+Ako krivolinijski trapez $ABCD$ rotira oko $x$-ose, dobija se telo.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+    \draw[->, thick] (-0.4, 0) -- (3.3, 0) node[right] {$x$};
+    \draw[->, thick] (0, -1.8) -- (0, 1.8) node[above] {$y$};
+    
+    % Rotaciono telo
+    \draw[thick, domain=0.6:2.6, smooth, variable=\x] plot ({\x}, {0.6 + 0.45*(\x-0.6)});
+    \draw[thick, domain=0.6:2.6, smooth, variable=\x] plot ({\x}, {-0.6 - 0.45*(\x-0.6)});
+    \draw[thick] (0.6, 0) ellipse (0.18 and 0.6);
+    \draw[thick] (2.6, 0) ellipse (0.25 and 1.5);
+    \draw[dashed] (0.6, -0.6) -- (0.6, 0.6);
+    \draw[dashed] (2.6, -1.5) -- (2.6, 1.5);
+    
+    \node[below left] at (0.6, 0) {$a$};
+    \node[below right] at (2.6, 0) {$b$};
+\end{tikzpicture}
+\end{center}
+
+Neka je $P = \{x_0, x_1, \dots, x_n\}$ podela segmenta $[a, b]$ i neka su
+\[
+    m_i = \inf_{x \in [x_{i-1}, x_i]} f(x) \quad \text{i} \quad M_i = \sup_{x \in [x_{i-1}, x_i]} f(x).
+\]
+Tada su $m_i^2 \pi (x_i - x_{i-1})$ zapremine upisanih valjaka,
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+    \draw[->, thick] (-0.4, 0) -- (3.3, 0) node[right] {$x$};
+    \draw[->, thick] (0, -1.7) -- (0, 1.7) node[above] {$y$};
+    
+    \draw[thick, domain=0.6:2.6, smooth, variable=\x] plot ({\x}, {0.6 + 0.45*(\x-0.6)});
+    \draw[thick, domain=0.6:2.6, smooth, variable=\x] plot ({\x}, {-0.6 - 0.45*(\x-0.6)});
+    \draw[thick] (2.6, 0) ellipse (0.25 and 1.5);
+    
+    % Upisani valjak na [1.3, 1.8] (visine ~0.91)
+    \draw[dashed] (1.3, 0.91) -- (1.8, 0.91);
+    \draw[dashed] (1.3, -0.91) -- (1.8, -0.91);
+    \draw[dashed] (1.3, 0) ellipse (0.12 and 0.91);
+    \draw[dashed] (1.8, 0) ellipse (0.12 and 0.91);
+\end{tikzpicture}
+\end{center}
+
+a $M_i^2 \pi (x_i - x_{i-1})$ su zapremine opisanih valjaka.
+
+Zbir svih upisanih valjaka je $\displaystyle \sum_{i=1}^n m_i^2 \pi (x_i - x_{i-1})$, a zbir svih opisanih valjaka je $\displaystyle \sum_{i=1}^n M_i^2 \pi (x_i - x_{i-1})$.
+Ovi zbirovi su donja Darbuova suma i gornja Darbuova suma za funkciju $f^2(x) \cdot \pi$ i podelu $P$, a njihova granična vrednost je
+\[
+    \int_a^b f^2(x) \pi \, dx
+\]
+($f^2$ je neprekidna, pa je $f^2(x) \cdot \pi$ Riman-integrabilna).
+Očekivana definicija zapremine obrtnog tela bi bila ova granična vrednost (to jest granična vrednost zbira upisanih, odnosno opisanih valjaka). Dakle,
+\[
+    V = \int_a^b f^2(x) \pi \, dx = \pi \int_a^b f^2(x) \, dx.
+\]
+
+Ako je $x = x(y)$ neprekidna na $[c, d]$ i rotira oko $y$-ose, onda je
+\[
+    V = \pi \int_c^d x^2(y) \, dy.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+    \draw[->, thick] (-1.5, 0) -- (1.5, 0) node[right] {$x$};
+    \draw[->, thick] (0, -0.4) -- (0, 2.2) node[above] {$y$};
+    
+    \draw[thick, domain=0.6:1.8, smooth, variable=\y] plot ({0.3 + 0.5*sin((\y-0.6)*180/1.2)}, {\y});
+    \draw[thick, domain=0.6:1.8, smooth, variable=\y] plot ({-0.3 - 0.5*sin((\y-0.6)*180/1.2)}, {\y});
+    \draw[thick] (0, 1.8) ellipse (0.3 and 0.1);
+    \draw[dashed] (0, 0.6) ellipse (0.3 and 0.1);
+    
+    \node[left] at (0, 0.6) {$c$};
+    \node[above right] at (0, 1.8) {$d$};
+    \node[right] at (0.85, 1.45) {$x(y)$};
+\end{tikzpicture}
+\end{center}
+
+Ako je funkcija data u parametarskom obliku
+\[
+    x = x(t), \quad y = y(t), \quad \alpha \le t \le \beta
+\]
+(sa $y(t) \ge 0$ i $x'(t) \ge 0$), onda je zapremina obrtnog tela nastalog rotacijom oko $x$-ose
+\[
+    V = \pi \int_{\alpha}^{\beta} y^2(t) \, x'(t) \, dt.
+\]
+
+\vspace{0.5cm}
+\noindent \textbf{Primer:} Izračunati zapreminu lopte poluprečnika $r$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+    % Lopta
+    \begin{scope}[xshift=-2.2cm]
+        \draw[thick] (0, 0) circle (1.1);
+        \draw[thick] (-1.1, 0) arc (180:360:1.1 and 0.35);
+        \draw[dashed] (-1.1, 0) arc (180:0:1.1 and 0.35);
+        \draw[dashed] (0, 0) -- (1.1, 0);
+        \draw[dashed] (0, 0) -- (0, 1.1);
+    \end{scope}
+    
+    % Polukrug
+    \begin{scope}[xshift=1.8cm]
+        \draw[thick, domain=180:0, smooth] plot ({1.1*cos(\x)}, {1.1*sin(\x)});
+        \draw[->, thick] (-1.5, 0) -- (1.5, 0) node[right] {$x$};
+        \draw[->, thick] (0, -0.4) -- (0, 1.5) node[above] {$y$};
+        \node[below] at (-1.1, 0) {$-r$};
+        \node[below] at (1.1, 0) {$r$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Lopta se dobija rotacijom polukruga $x^2 + y^2 = r^2$, $y \ge 0$ oko $x$-ose (t.j. $y = \sqrt{r^2 - x^2}$). Zapremina lopte je
+\begin{align*}
+    V &= \pi \int_{-r}^{r} y^2(x) \, dx
+    = \pi \int_{-r}^{r} (r^2 - x^2) \, dx
+    = \pi \left( r^2 \int_{-r}^{r} dx - \left. \frac{x^3}{3} \right|_{-r}^{r} \right) \\
+    &= \pi \left( r^2 \cdot 2r - \left( \frac{r^3}{3} + \frac{r^3}{3} \right) \right)
+    = \pi \left( 2r^3 - \frac{2}{3} r^3 \right)
+    = \frac{4}{3} r^3 \pi.
+\end{align*}
+
+\subsection{Površina obrtnih tela}
+
+Neka je funkcija neprekidno diferencijabilna na $[a, b]$ i pozitivna.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+    \draw[->, thick] (-0.4, 0) -- (3.3, 0) node[right] {$x$};
+    \draw[->, thick] (0, -1.8) -- (0, 1.8) node[above] {$y$};
+    
+    \draw[thick, domain=0.6:2.6, smooth, variable=\x] plot ({\x}, {0.6 + 0.45*(\x-0.6)});
+    \draw[thick, domain=0.6:2.6, smooth, variable=\x] plot ({\x}, {-0.6 - 0.45*(\x-0.6)});
+    \draw[thick] (0.6, 0) ellipse (0.18 and 0.6);
+    \draw[thick] (2.6, 0) ellipse (0.25 and 1.5);
+    \draw[dashed] (0.6, -0.6) -- (0.6, 0.6);
+    \draw[dashed] (2.6, -1.5) -- (2.6, 1.5);
+    
+    \node[below left] at (0.6, 0) {$a$};
+    \node[above left] at (0.6, 0.6) {$D$};
+    \node[above right] at (0.6, 0) {$A$};
+    \node[below right] at (2.6, 0) {$b$};
+    \node[above right] at (2.6, 0) {$B$};
+    \node[above right] at (2.6, 1.5) {$C$};
+    
+    \node[right, align=left] at (3.5, 0.3) {
+        Definišimo površinu omotača tela koje se \\
+        dobija rotacijom krivolinijskog trapeza \\
+        $ABCD$ oko $x$-ose.
+    };
+\end{tikzpicture}
+\end{center}
+
+Neka je $P = \{x_0, x_1, \dots, x_n\}$ podela segmenta $[a, b]$.
+Posmatrajmo trapez sa temenima $(x_{i-1}, 0)$, $(x_i, 0)$, $(x_{i-1}, f(x_{i-1}))$ i $(x_i, f(x_i))$. Rotacijom ovog trapeza oko $x$-ose dobija se zarubljena kupa čija je površina omotača
+\[
+    P_i = h_2 \pi s_2 - h_1 \pi s_1 \quad \big(h_1 = f(x_{i-1}), \; h_2 = f(x_i)\big).
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+    % Zarubljena kupa oko x-ose
+    \begin{scope}[xshift=-2.8cm]
+        \draw[->, thick] (-0.3, 0) -- (2.4, 0) node[right] {$x$};
+        \draw[->, thick] (0, -1.3) -- (0, 1.3) node[above] {$y$};
+        
+        \draw[thick] (0.6, 0.55) -- (1.7, 1.0);
+        \draw[thick] (0.6, -0.55) -- (1.7, -1.0);
+        \draw[thick] (1.7, 0) ellipse (0.18 and 1.0);
+        \draw[dashed] (0.6, 0) ellipse (0.12 and 0.55);
+        
+        \node[below] at (0.6, -0.55) {$x_{i-1}$};
+        \node[below] at (1.7, -1.0) {$x_i$};
+    \end{scope}
+    
+    % Slični trouglovi
+    \begin{scope}[xshift=0.8cm, yshift=-0.7cm]
+        \draw[thick] (0, 0) -- (2.2, 0) -- (2.2, 1.5) -- cycle;
+        \draw[thick] (1.2, 0) -- (1.2, 0.82);
+        \node[left] at (0.7, 0.6) {$s_1$};
+        \node[above left] at (1.7, 1.1) {$s_2$};
+        \node[right] at (1.2, 0.45) {$h_1$};
+        \node[right] at (2.2, 0.75) {$h_2$};
+        \draw[->] (1.7, -0.2) -- (1.7, -0.55);
+        \node[below] at (1.7, -0.55) {$x_i - x_{i-1}$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Neka je $h_2 > h_1$. Iz sličnosti trouglova važi:
+\[
+    \frac{r_2}{r_1} = \frac{s_2}{s_1}, \qquad (s_2 - s_1)^2 = (x_i - x_{i-1})^2 + (h_2 - h_1)^2.
+\]
+Pošto je $s_2 = s_1 \frac{h_2}{h_1}$, imamo:
+\[
+    \left(s_1 \frac{h_2}{h_1} - s_1\right)^2 = (x_i - x_{i-1})^2 + (h_2 - h_1)^2,
+\]
+\[
+    s_1^2 = \frac{(x_i - x_{i-1})^2 + (h_2 - h_1)^2}{\left(\frac{h_2}{h_1} - 1\right)^2},
+\]
+\[
+    s_1 = \sqrt{\frac{h_1^2 \big[(x_i - x_{i-1})^2 + (h_2 - h_1)^2\big]}{(h_2 - h_1)^2}} = \frac{h_1}{h_2 - h_1} \sqrt{(x_i - x_{i-1})^2 + (h_2 - h_1)^2}.
+\]
+Dalje je:
+\begin{align*}
+    P_i &= h_2 \pi \frac{h_1}{h_2 - h_1} \sqrt{(x_i - x_{i-1})^2 + (h_2 - h_1)^2} \cdot \frac{h_2}{h_1} - h_1 \pi \frac{h_1}{h_2 - h_1} \sqrt{(x_i - x_{i-1})^2 + (h_2 - h_1)^2} \\
+    &= \pi \sqrt{(x_i - x_{i-1})^2 + (h_2 - h_1)^2} \cdot \frac{1}{h_2 - h_1} (h_2^2 - h_1^2)
+    = \pi (h_1 + h_2) \sqrt{(x_i - x_{i-1})^2 + (h_2 - h_1)^2}.
+\end{align*}
+Ista se formula dobija i kada je $h_1 > h_2$ (a za $h_1 = h_2$ dobija se omotač valjka $2\pi h_1 (x_i - x_{i-1})$, što je takođe obuhvaćeno istim izrazom).
+
+Odatle je površina omotača svih zarubljenih kupa jednaka
+\[
+    \sum_{i=1}^n \pi \big(f(x_{i-1}) + f(x_i)\big) \sqrt{\Delta x_i^2 + \big(f(x_i) - f(x_{i-1})\big)^2}.
+\]
+
+Očekivana definicija površine omotača obrtnog tela bi bila granična vrednost zbira ovih omotača zarubljenih kupa kada $\lambda(P) \to 0$, to jest
+\begin{align*}
+    S &= \lim_{\lambda(P) \to 0} \sum_{i=1}^n \pi \big(f(x_{i-1}) + f(x_i)\big) \sqrt{\Delta x_i^2 + \big(f(x_i) - f(x_{i-1})\big)^2} \\
+    &= \lim_{\lambda(P) \to 0} 2\pi \sum_{i=1}^n \frac{f(x_{i-1}) + f(x_i)}{2} \sqrt{1 + \left(\frac{\Delta f(x_i)}{\Delta x_i}\right)^2} \cdot \Delta x_i.
+\end{align*}
+
+Funkcija $f$ je neprekidna na $[x_{i-1}, x_i]$, pa na osnovu Bolcano-Košijeve teoreme za $\dfrac{f(x_{i-1}) + f(x_i)}{2} \in \big[f(x_{i-1}), f(x_i)\big]$ postoji $c_i \in [x_{i-1}, x_i]$ tako da je
+\[
+    f(c_i) = \frac{f(x_{i-1}) + f(x_i)}{2}.
+\]
+Funkcija $f$ je neprekidna na $[x_{i-1}, x_i]$ i diferencijabilna na $(x_{i-1}, x_i)$, pa na osnovu Lagranžove teoreme postoji $\xi_i \in (x_{i-1}, x_i)$ tako da je
+\[
+    f'(\xi_i) = \frac{f(x_i) - f(x_{i-1})}{x_i - x_{i-1}} = \frac{\Delta f(x_i)}{\Delta x_i}.
+\]
+
+Odatle je
+\[
+    S = 2\pi \lim_{\lambda(P) \to 0} \sum_{i=1}^n f(c_i) \sqrt{1 + \big(f'(\xi_i)\big)^2} \, \Delta x_i.
+\]
+Zapišimo sumu na sledeći način:
+\[
+    S = 2\pi \lim_{\lambda(P) \to 0} \left( \sum_{i=1}^n f(\xi_i) \sqrt{1 + \big(f'(\xi_i)\big)^2} \, \Delta x_i + \sum_{i=1}^n \big(f(c_i) - f(\xi_i)\big) \sqrt{1 + \big(f'(\xi_i)\big)^2} \, \Delta x_i \right).
+\]
+
+S obzirom na to da je $f$ glatka ($f \in C^1[a, b]$), funkcija $f(x) \sqrt{1 + \big(f'(x)\big)^2}$ je neprekidna na $[a, b]$, a odatle i Riman-integrabilna, i važi
+\[
+    \lim_{\lambda(P) \to 0} \sum_{i=1}^n f(\xi_i) \sqrt{1 + \big(f'(\xi_i)\big)^2} \, \Delta x_i = \int_a^b f(x) \sqrt{1 + \big(f'(x)\big)^2} \, dx
+\]
+(kada je funkcija Riman-integrabilna, granična vrednost ne zavisi od izbora tačaka $\xi_i$).
+
+Dokazaćemo da je
+\[
+    \lim_{\lambda(P) \to 0} \sum_{i=1}^n \big(f(c_i) - f(\xi_i)\big) \sqrt{1 + \big(f'(\xi_i)\big)^2} \, \Delta x_i = 0.
+\]
+Neka je $\varepsilon > 0$. Funkcija $\sqrt{1 + \big(f'(x)\big)^2}$ je neprekidna na $[a, b]$, pa je na osnovu Vajerštrasove teoreme ograničena, to jest $\sqrt{1 + \big(f'(x)\big)^2} \le M$ za svako $x \in [a, b]$.
+Funkcija $f$ je ravnomerno neprekidna na $[a, b]$ (iz Kantorove teoreme), pa za $\dfrac{\varepsilon}{(b - a)M}$ postoji $\delta > 0$ tako da za svako $c_i, \xi_i \in [a, b]$ važi
+\[
+    |c_i - \xi_i| < \delta \implies |f(c_i) - f(\xi_i)| < \frac{\varepsilon}{(b - a)M}.
+\]
+Za svaku podelu $P$, ako je $\lambda(P) < \delta$ (pa je i $|c_i - \xi_i| \le \Delta x_i \le \lambda(P) < \delta$), onda je
+\begin{align*}
+    \left| \sum_{i=1}^n \big(f(c_i) - f(\xi_i)\big) \sqrt{1 + \big(f'(\xi_i)\big)^2} \, \Delta x_i \right|
+    &\le \sum_{i=1}^n |f(c_i) - f(\xi_i)| \sqrt{1 + \big(f'(\xi_i)\big)^2} \, \Delta x_i \\
+    &< \sum_{i=1}^n \frac{\varepsilon}{(b - a)M} \cdot M \cdot \Delta x_i
+    = \frac{\varepsilon}{b - a} \underbrace{\sum_{i=1}^n \Delta x_i}_{b - a} = \varepsilon.
+\end{align*}
+Odatle je $\displaystyle \lim_{\lambda(P) \to 0} \sum_{i=1}^n \big(f(c_i) - f(\xi_i)\big) \sqrt{1 + \big(f'(\xi_i)\big)^2} \, \Delta x_i = 0$, i dobijamo
+\[
+    S = 2\pi \int_a^b f(x) \sqrt{1 + \big(f'(x)\big)^2} \, dx.
+\]
+
+Ako je funkcija data u parametarskom obliku $x = x(t)$, $y = y(t)$, $\alpha \le t \le \beta$ (sa $y(t) \ge 0$ i $x'(t) > 0$), onda je
+\[
+    S = 2\pi \int_{\alpha}^{\beta} y(t) \sqrt{x'(t)^2 + y'(t)^2} \, dt \qquad \left( f'(x) = \frac{y'(t)}{x'(t)} \right).
+\]
+
+\vspace{0.5cm}
+\noindent \textbf{Primer:} Izračunati površinu lopte poluprečnika $r$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+    \draw[thick, domain=180:0, smooth] plot ({1.5*cos(\x)}, {1.5*sin(\x)});
+    \draw[->, thick] (-2.0, 0) -- (2.0, 0) node[right] {$x$};
+    \draw[->, thick] (0, -0.5) -- (0, 2.0) node[above] {$y$};
+    \node[below] at (-1.5, 0) {$-r$};
+    \node[below] at (1.5, 0) {$r$};
+    \node[above right] at (1.05, 1.1) {$y = \sqrt{r^2 - x^2}$};
+\end{tikzpicture}
+\end{center}
+
+Lopta je telo koje se dobija rotacijom polukruga (ograničenog $x$-osom i funkcijom $f(x) = \sqrt{r^2 - x^2}$, $x \in [-r, r]$).
+\[
+    P = 2\pi \int_{-r}^{r} f(x) \cdot \sqrt{1 + \big(f'(x)\big)^2} \, dx.
+\]
+Kako je $f'(x) = -\frac{x}{\sqrt{r^2 - x^2}}$, imamo
+\[
+    1 + \big(f'(x)\big)^2 = 1 + \left( \frac{x}{\sqrt{r^2 - x^2}} \right)^2 = 1 + \frac{x^2}{r^2 - x^2} = \frac{r^2}{r^2 - x^2},
+\]
+pa sledi
+\[
+    P = 2\pi \int_{-r}^{r} \sqrt{r^2 - x^2} \cdot \frac{r}{\sqrt{r^2 - x^2}} \, dx
+    = 2\pi r \int_{-r}^{r} dx
+    = 2\pi r \cdot 2r = 4r^2 \pi.
+\]

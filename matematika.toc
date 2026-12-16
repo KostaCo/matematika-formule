@@ -85,9 +85,9 @@
 \contentsline {section}{\numberline {8.9}Bojenje grafova}{38}{section.8.9}%
 \contentsline {subsubsection}{Teoreme i svojstva}{38}{section.8.9}%
 \contentsline {subsection}{\numberline {8.9.1}Bojenje mapa}{39}{subsection.8.9.1}%
-\contentsline {section}{\numberline {8.10}Rastojanja u usmerenim težinskim grafovima}{39}{section.8.10}%
-\contentsline {subsection}{\numberline {8.10.1}Dajkstrin algoritam}{39}{subsection.8.10.1}%
-\contentsline {subsection}{\numberline {8.10.2}Flojd-Varšalov algoritam}{40}{subsection.8.10.2}%
+\contentsline {section}{\numberline {8.10}Rastojanja u usmerenim težinskim grafovima}{40}{section.8.10}%
+\contentsline {subsection}{\numberline {8.10.1}Dajkstrin algoritam}{40}{subsection.8.10.1}%
+\contentsline {subsection}{\numberline {8.10.2}Flojd-Varšalov algoritam}{41}{subsection.8.10.2}%
 \contentsline {part}{III\hspace {1em}Geometrija i linearna algebra}{42}{part.3}%
 \contentsline {chapter}{\numberline {9}Geometrija}{43}{chapter.9}%
 \contentsline {section}{\numberline {9.1}Trigonometrija}{43}{section.9.1}%
@@ -286,7 +286,12 @@
 \contentsline {subsection}{\numberline {14.6.8}Parcijalna integracija kod određenog integrala}{191}{subsection.14.6.8}%
 \contentsline {subsection}{\numberline {14.6.9}Druga teorema o srednjoj vrednosti}{191}{subsection.14.6.9}%
 \contentsline {subsection}{\numberline {14.6.10}Smena promenljive kod određenog integrala}{193}{subsection.14.6.10}%
-\contentsline {part}{V\hspace {1em}Primenjena matematika}{198}{part.5}%
-\contentsline {chapter}{\numberline {15}Verovatnoća}{199}{chapter.15}%
-\contentsline {chapter}{\numberline {16}Statistika}{200}{chapter.16}%
-\contentsline {chapter}{\numberline {17}Numerička analiza}{201}{chapter.17}%
+\contentsline {section}{\numberline {14.7}Primena integrala}{197}{section.14.7}%
+\contentsline {subsection}{\numberline {14.7.1}Površina ravnih likova}{197}{subsection.14.7.1}%
+\contentsline {subsection}{\numberline {14.7.2}Dužina krive}{199}{subsection.14.7.2}%
+\contentsline {subsection}{\numberline {14.7.3}Zapremina obrtnih tela}{201}{subsection.14.7.3}%
+\contentsline {subsection}{\numberline {14.7.4}Površina obrtnih tela}{203}{subsection.14.7.4}%
+\contentsline {part}{V\hspace {1em}Primenjena matematika}{206}{part.5}%
+\contentsline {chapter}{\numberline {15}Verovatnoća}{207}{chapter.15}%
+\contentsline {chapter}{\numberline {16}Statistika}{208}{chapter.16}%
+\contentsline {chapter}{\numberline {17}Numerička analiza}{209}{chapter.17}%
