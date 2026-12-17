@@ -2076,7 +2076,7 @@ Neka je $f: [a, b] \to \mathbb{R}$ neprekidno diferencijabilna.
     \draw[->, thick] (0, -0.2) -- (0, 2.3) node[above] {$y$};
     
     \def\curv#1{1.1 + 0.75*sin((#1-0.6)*180/3.2) + 0.15*(#1-0.6)}
-    \draw[very thick, domain=0.4:4.0, smooth, variable=\x] plot ({\x}, {\curv{\x}});
+    \draw[very thick, domain=0.4:4.0, smooth, blue, variable=\x] plot ({\x}, {\curv{\x}});
     
     % Izlomljena linija
     \draw[thick] (0.6, {\curv{0.6}}) -- (1.4, {\curv{1.4}}) -- (2.2, {\curv{2.2}}) -- (3.0, {\curv{3.0}}) -- (3.8, {\curv{3.8}});
@@ -2154,7 +2154,7 @@ Neka je funkcija $f: [a, b] \to \mathbb{R}$ data u parametarskom obliku
 
 \begin{center}
 \begin{tikzpicture}[scale=1.1]
-    \draw[thick, domain=180:0, smooth] plot ({1.5*cos(\x)}, {1.5*sin(\x)});
+    \draw[thick, domain=180:0, smooth, blue] plot ({1.5*cos(\x)}, {1.5*sin(\x)});
     \draw[->, thick] (-2.0, 0) -- (2.0, 0) node[right] {$x$};
     \draw[->, thick] (0, -0.5) -- (0, 2.0) node[above] {$y$};
     \node[below] at (-1.5, 0) {$-r$};
@@ -2178,13 +2178,16 @@ Neka je $f \in C[a, b]$ pozitivna funkcija.
     \draw[->, thick] (-0.3, 0) -- (3.3, 0) node[right] {$x$};
     \draw[->, thick] (0, -0.3) -- (0, 2.2) node[above] {$y$};
     
+    % Obojena površina (trapez ABCD)
+    \fill[red!25] (0.6, 0) -- (0.6, 0.7) -- (2.6, 1.8) -- (2.6, 0) -- cycle;
+    
     \draw[very thick, domain=0.6:2.6, smooth, variable=\x] plot ({\x}, {0.7 + 0.55*(\x-0.6)});
     \draw[dashed] (0.6, 0) -- (0.6, 0.7);
     \draw[dashed] (2.6, 0) -- (2.6, 1.8);
     
     \node[below] at (0.6, 0) {$a$};
     \node[above left] at (0.6, 0.7) {$D$};
-    \node[above right] at (0.6, 0) {$A$};
+    \node[above left] at (0.6, 0) {$A$};
     \node[below] at (2.6, 0) {$b$};
     \node[above right] at (2.6, 0) {$B$};
     \node[above right] at (2.6, 1.8) {$C$};
@@ -2193,8 +2196,12 @@ Neka je $f \in C[a, b]$ pozitivna funkcija.
 Ako krivolinijski trapez $ABCD$ rotira oko $x$-ose, dobija se telo.
 \begin{center}
 \begin{tikzpicture}[scale=1.5]
-    \draw[->, thick] (-0.4, 0) -- (3.3, 0) node[right] {$x$};
     \draw[->, thick] (0, -1.8) -- (0, 1.8) node[above] {$y$};
+    
+    % Obojena zapremina rotacionog tela
+    \fill[red!25] (0.6, 0.6) -- (2.6, 1.5) -- (2.6, -1.5) -- (0.6, -0.6) -- cycle;
+    \fill[red!25] (0.6, 0) ellipse (0.18 and 0.6);
+    \fill[red!25] (2.6, 0) ellipse (0.25 and 1.5);
     
     % Rotaciono telo
     \draw[thick, domain=0.6:2.6, smooth, variable=\x] plot ({\x}, {0.6 + 0.45*(\x-0.6)});
@@ -2205,8 +2212,12 @@ Ako krivolinijski trapez $ABCD$ rotira oko $x$-ose, dobija se telo.
     \draw[dashed] (0.6, -0.6) -- (0.6, 0.6);
     \draw[dashed] (2.6, -1.5) -- (2.6, 1.5);
     
-    \node[below left] at (0.7, 0) {$a$};
-    \node[below right] at (2.55, 0) {$b$};
+    % Podeoci i oznake na x-osi
+    \draw[thick] (0.6, -0.05) -- (0.6, 0.05);
+    \node[below left] at (0.7, -0.05) {$a$};
+    \draw[thick] (2.6, -0.05) -- (2.6, 0.05);
+    \node[below right] at (2.55, -0.05) {$b$};
+    \draw[->, thick] (-0.4, 0) -- (3.3, 0) node[right] {$x$};
 \end{tikzpicture}
 \end{center}
 Neka je $P = \{x_0, x_1, \dots, x_n\}$ podela segmenta $[a, b]$ i neka su
@@ -2219,8 +2230,13 @@ Neka je $P = \{x_0, x_1, \dots, x_n\}$ podela segmenta $[a, b]$ i neka su
 \begin{tikzpicture}[scale=1.3]
     % ================= LEVO: UPISANI VALJAK =================
     \begin{scope}
-        \draw[->, thick] (-0.4, 0) -- (3.3, 0) node[right] {$x$};
+        
         \draw[->, thick] (0, -1.7) -- (0, 1.7) node[above] {$y$};
+        
+        % Obojena zapremina upisanog valjka na [1.3, 1.8] (ry = 0.915, rx = 0.229)
+        \fill[red!25] (1.3, 0.915) -- (1.8, 0.915) -- (1.8, -0.915) -- (1.3, -0.915) -- cycle;
+        \fill[red!25] (1.3, 0) ellipse (0.229 and 0.915);
+        \fill[red!25] (1.8, 0) ellipse (0.229 and 0.915);
         
         \draw[thick, domain=0.6:2.6, smooth, variable=\x] plot ({\x}, {0.6 + 0.45*(\x-0.6)});
         \draw[thick, domain=0.6:2.6, smooth, variable=\x] plot ({\x}, {-0.6 - 0.45*(\x-0.6)});
@@ -2248,12 +2264,18 @@ Neka je $P = \{x_0, x_1, \dots, x_n\}$ podela segmenta $[a, b]$ i neka su
         \node[below] at (0.6, -0.06) {$a$};
         \draw[thick] (2.6, -0.06) -- (2.6, 0.06);
         \node[below] at (2.6, -0.06) {$b$};
+        \draw[->, thick] (-0.4, 0) -- (3.3, 0) node[right] {$x$};
     \end{scope}
 
     % ================= DESNO: OPISANI VALJAK =================
     \begin{scope}[xshift=4.8cm]
-        \draw[->, thick] (-0.4, 0) -- (3.3, 0) node[right] {$x$};
+        
         \draw[->, thick] (0, -1.7) -- (0, 1.7) node[above] {$y$};
+        
+        % Obojena zapremina opisanog valjka na [1.3, 1.8] (ry = 1.14, rx = 0.285)
+        \fill[red!25] (1.3, 1.14) -- (1.8, 1.14) -- (1.8, -1.14) -- (1.3, -1.14) -- cycle;
+        \fill[red!25] (1.3, 0) ellipse (0.285 and 1.14);
+        \fill[red!25] (1.8, 0) ellipse (0.285 and 1.14);
         
         \draw[thick, domain=0.6:2.6, smooth, variable=\x] plot ({\x}, {0.6 + 0.45*(\x-0.6)});
         \draw[thick, domain=0.6:2.6, smooth, variable=\x] plot ({\x}, {-0.6 - 0.45*(\x-0.6)});
@@ -2282,6 +2304,7 @@ Neka je $P = \{x_0, x_1, \dots, x_n\}$ podela segmenta $[a, b]$ i neka su
         \node[below] at (0.6, -0.06) {$a$};
         \draw[thick] (2.6, -0.06) -- (2.6, 0.06);
         \node[below] at (2.6, -0.06) {$b$};
+        \draw[->, thick] (-0.4, 0) -- (3.3, 0) node[right] {$x$};
     \end{scope}
 \end{tikzpicture}
 \end{center}
