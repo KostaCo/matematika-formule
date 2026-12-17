@@ -291,7 +291,7 @@
 \contentsline {subsection}{\numberline {14.7.2}Dužina krive}{199}{subsection.14.7.2}%
 \contentsline {subsection}{\numberline {14.7.3}Zapremina obrtnih tela}{201}{subsection.14.7.3}%
 \contentsline {subsection}{\numberline {14.7.4}Površina obrtnih tela}{203}{subsection.14.7.4}%
-\contentsline {part}{V\hspace {1em}Primenjena matematika}{206}{part.5}%
-\contentsline {chapter}{\numberline {15}Verovatnoća}{207}{chapter.15}%
-\contentsline {chapter}{\numberline {16}Statistika}{208}{chapter.16}%
-\contentsline {chapter}{\numberline {17}Numerička analiza}{209}{chapter.17}%
+\contentsline {part}{V\hspace {1em}Primenjena matematika}{207}{part.5}%
+\contentsline {chapter}{\numberline {15}Verovatnoća}{208}{chapter.15}%
+\contentsline {chapter}{\numberline {16}Statistika}{209}{chapter.16}%
+\contentsline {chapter}{\numberline {17}Numerička analiza}{210}{chapter.17}%
