@@ -3521,3 +3521,335 @@ Ispitati konvergenciju sledećih integrala u zavisnosti od realnih parametara $\
     \]
     Prema tome, $\displaystyle \int_1^{+\infty} \frac{dx}{x^\alpha (\ln x)^\beta}$ konvergira akko $\alpha > 1 \land \beta < 1$.
 \end{enumerate}
+
+
+\subsection{Gama i beta funkcija}
+
+\subsection*{Gama funkcija}
+
+Posmatrajmo nesvojstveni integral
+\[
+    \int_0^{+\infty} x^{\alpha - 1} e^{-x}\,dx
+\]
+za realni parametar $\alpha$.
+U slučaju da integral konvergira, vrednost integrala zavisi od $\alpha$, pa ćemo integral označiti \[\Gamma(\alpha) = \int_0^{+\infty} x^{\alpha - 1} e^{-x}\,dx\] i reći ćemo da je to \textbf{gama funkcija}.
+
+\begin{theorem}\
+\begin{enumerate}
+    \item[a)] Integral $\Gamma(\alpha)$ konvergira za $\alpha > 0$. Dakle, domen gama funkcije je $(0, +\infty)$, $\Gamma : (0, +\infty) \to \mathbb{R}$.
+    \item[b)] Važi $\Gamma(\alpha) = (\alpha - 1)\Gamma(\alpha - 1)$ za svako $\alpha > 1$.
+    \item[c)] Važi $\Gamma(n) = (n - 1)!$ za svako $n \in \mathbb{N}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}
+    \item[a)] Važi
+    \[
+        \Gamma(\alpha) = \int_0^{+\infty} x^{\alpha - 1} e^{-x}\,dx
+        = \left(
+            \begin{aligned}
+                t &= e^x,\; x = \ln t \\
+                dx &= \frac{dt}{t}
+            \end{aligned}
+        \right)
+        = \int_1^{+\infty} \frac{(\ln t)^{\alpha - 1}}{t^2}\,dt
+        = \int_1^{+\infty} \frac{dt}{t^2 (\ln t)^{1 - \alpha}}.
+    \]
+    Na osnovu primera, integral konvergira akko $1 - \alpha < 1$, to jest $\alpha > 0$. Dobili smo da je domen gama funkcije $(0, +\infty)$.
+
+    \item[b)] Neka je $\alpha > 1$. Tada je
+    \[
+        \Gamma(\alpha) = \int_0^{+\infty} x^{\alpha - 1} e^{-x}\,dx
+        = \left(
+            \begin{aligned}
+                u &= x^{\alpha - 1} & \implies du &= (\alpha - 1)x^{\alpha - 2}\,dx \\
+                dv &= e^{-x}\,dx & \implies v &= -e^{-x}
+            \end{aligned}
+        \right)
+    \]
+    \[
+        = \left. -x^{\alpha - 1} e^{-x} \right|_0^{+\infty} + (\alpha - 1)\int_0^{+\infty} x^{\alpha - 2} e^{-x}\,dx.
+    \]
+    S obzirom na to da je $\lim_{x \to +\infty} \frac{x^{\alpha - 1}}{e^x} = 0$, imamo
+    \[
+        \Gamma(\alpha) = (\alpha - 1)\int_0^{+\infty} x^{\alpha - 2} e^{-x}\,dx = (\alpha - 1)\Gamma(\alpha - 1).
+    \]
+
+    \item[c)] Za $\alpha = 1$ važi $\Gamma(1) = \int_0^{+\infty} e^{-x}\,dx = 1$, a za $\alpha = n \in \mathbb{N}$
+    \[
+        \Gamma(n) = (n - 1)\Gamma(n - 1) = (n - 1)(n - 2)\Gamma(n - 2) = (n - 1)(n - 2)\cdots 2 \cdot 1 \cdot \Gamma(1) = (n - 1)!.
+    \]
+\end{enumerate}
+\end{proof}
+
+Na osnovu prethodnog stava (videti deo c)) gama funkciju možemo posmatrati kao produženje faktorijela sa skupa prirodnih brojeva na skup pozitivnih realnih brojeva.
+U naprednijem kursu u kojem se rade parametarski integrali dokazuje se da je $\Gamma(\alpha)$ beskonačno diferencijabilna na $(0, +\infty)$ i da važi
+\[
+    \Gamma^{(n)}(\alpha) = \int_0^{+\infty} x^{\alpha - 1} e^{-x} \ln^n x\,dx, \quad n \in \mathbb{N}.
+\]
+Odavde za $n = 2$ podintegralna funkcija je nenegativna, pa je $\Gamma''(\alpha) \ge 0$ za svako $\alpha > 0$. Funkcija $\Gamma(\alpha)$ je konveksna na $(0, +\infty)$.
+
+Funkcija $\Gamma(\alpha)$ je diferencijabilna na $(1, 2)$, neprekidna na $[1, 2]$ i važi \[\Gamma(1) = \Gamma(2) = 1.\] Na osnovu Rolove teoreme postoji $c \in (1, 2)$ tako da je $\Gamma'(c) = 0$. Zbog konveksnosti funkcije $\Gamma(\alpha)$, tačka $c$ je jedina nula funkcije $\Gamma'(\alpha)$.
+Važi \[\lim_{\alpha \to +\infty} \Gamma(\alpha) = +\infty,\] jer $\lim_{n \to \infty} \Gamma(n) = +\infty$ i $\Gamma(\alpha) > \Gamma(n)$ za $\alpha > n$.
+Važi \[\lim_{\alpha \to 0_+} \Gamma(\alpha) = \lim_{\alpha \to 0_+} \frac{\Gamma(\alpha + 1)}{\alpha} = \left(\frac{1}{0_+}\right) = +\infty.\]
+
+Možemo skicirati grafik gama funkcije ($c \approx 1.46$, $\Gamma(c) \approx 0.89$):
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.35, yscale=0.75, >=stealth]
+    % Diskretna pozadinska mreža
+    \draw[very thin, gray!20] (0, 0) grid[xstep=1, ystep=1] (4.5, 6.8);
+
+    % Ose
+    \draw[->, thick] (-0.35, 0) -- (4.75, 0) node[right] {$\alpha$};
+    \draw[->, thick] (0, -0.5) -- (0, 7.2) node[left] {$y = \Gamma(\alpha)$};
+
+    % Isprekidane projekcije karakterističnih tačaka
+    \draw[dashed, gray!80] (1, 0) -- (1, 1) -- (0, 1);
+    \draw[dashed, gray!80] (1.4616, 0) -- (1.4616, 0.8856) -- (0, 0.8856);
+    \draw[dashed, gray!80] (2, 0) -- (2, 1) -- (0, 1);
+    \draw[dashed, gray!80] (3, 0) -- (3, 2) -- (0, 2);
+    \draw[dashed, gray!80] (4, 0) -- (4, 6) -- (0, 6);
+
+
+    % Podeoci i oznake na x-osi
+    \foreach \x in {1, 2, 3, 4} {
+        \draw[thick] (\x, -0.14) -- (\x, 0.14) node[below=5pt, font=\footnotesize] {$\x$};
+    }
+    \draw[red!70!black, thick] (1.4616, -0.14) -- (1.4616, 0.14)
+        node[below=5pt, font=\footnotesize] {$c$};
+    \node[below left, font=\footnotesize] at (0, 0) {$0$};
+
+    % Podeoci i oznake na y-osi
+    \foreach \y in {1, 2, 6} {
+        \draw[thick] (-0.08, \y) -- (0.08, \y) node[left=4pt, font=\footnotesize] {$\y$};
+    }
+
+    % Precizna glatka kriva y = Gamma(alpha) na (0, 4.12]
+    \draw[blue!75!black, very thick, smooth, tension=0.6] plot coordinates {
+        (0.145, 6.45) (0.18, 5.15) (0.22, 4.18) (0.27, 3.36) (0.33, 2.71)
+        (0.40, 2.22)  (0.50, 1.772) (0.65, 1.38) (0.80, 1.16) (1.00, 1.00)
+        (1.20, 0.918) (1.4616, 0.8856) (1.75, 0.919) (2.00, 1.00)
+        (2.30, 1.167) (2.60, 1.429) (3.00, 2.00) (3.30, 2.683)
+        (3.60, 3.717) (3.85, 4.97) (4.00, 6.00) (4.08, 6.65)
+    };
+
+    % Karakteristične tačke kao savršeni krugovi (ne nasleđuju xscale/yscale)
+    \node[circle, fill=blue!75!black, inner sep=1.6pt] at (1, 1) {};
+    \node[circle, fill=red!70!black, inner sep=1.7pt] at (1.4616, 0.8856) {};
+    \node[circle, fill=blue!75!black, inner sep=1.6pt] at (2, 1) {};
+    \node[circle, fill=blue!75!black, inner sep=1.6pt] at (3, 2) {};
+    \node[circle, fill=blue!75!black, inner sep=1.6pt] at (4, 6) {};
+
+    % Legenda pomerena u potpuno prazan prostor gore-levo unutar krive (ne seče ni (4,6) ni krivu)
+    \node[draw=gray!60, fill=white, rounded corners=2pt, anchor=north west,
+          font=\footnotesize, inner sep=4pt, align=left] at (4.65, 5.45) {
+        $c \approx 1.46,\; \Gamma(c) \approx 0.89$ \\[2pt]
+        $\Gamma(1) = \Gamma(2) = 1$ \\[1pt]
+        $\Gamma(3) = 2,\; \Gamma(4) = 6$
+    };
+\end{tikzpicture}
+\end{center}
+
+S obzirom na to da je $\Gamma(\alpha) = (\alpha - 1)\Gamma(\alpha - 1)$ za svako $\alpha > 1$, dovoljno je znati vrednosti gama funkcije na $(0, 1]$. 
+Ako posmatramo jednakost \[\Gamma(\alpha - 1) = \frac{\Gamma(\alpha)}{\alpha - 1},\] onda možemo dopuniti gama funkciju i za negativne vrednosti.
+Dobijamo produženje $\widetilde{\Gamma} : \mathbb{R} \setminus (-\mathbb{N}_0) \to \mathbb{R}$, čiji je grafik:
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.25, yscale=1.05, >=stealth]
+    \begin{scope}
+        \clip (-6.2, -5.6) rectangle (6.2, 6.2);
+
+        % Diskretna pozadinska mreža
+        \draw[very thin, gray!20] (-6.0, -5.5) grid[xstep=1, ystep=1] (6.0, 6.1);
+
+        % Vertikalne asimptote u 0, -1, -2, -3, -4, -5, -6
+        \foreach \k in {0, -1, -2, -3, -4, -5, -6} {
+            \draw[dashed, gray!80] (\k, -5.5) -- (\k, 6.1);
+        }
+
+        % Glavna grana na (0, +\infty) -- bez pgfmath pow/exp prelivanja
+        \draw[blue!75!black, very thick, samples=140, variable=\x, domain=0.1:4.08]
+            plot ({\x}, {
+                (sqrt(2*pi/(\x+2)) * pow((\x+2)/exp(1), \x+2) * (1 + 1/(12*(\x+2)))) / ((\x)*(\x+1))
+            });
+
+        % Grana na (-1, 0) -- maksimum u -0.5 iznosi -sqrt(pi) \approx -1.77
+        \draw[blue!75!black, very thick, smooth, tension=0.55] plot coordinates {
+            (-0.92, -6.2) (-0.84, -3.6) (-0.75, -2.42) (-0.65, -1.96)
+            (-0.50, -1.77) (-0.35, -1.96) (-0.25, -2.42) (-0.16, -3.6) (-0.08, -6.2)
+        };
+
+        % Grana na (-2, -1) -- minimum u -1.5 iznosi 2\sqrt(pi) \approx 3.54
+        \draw[blue!75!black, very thick, smooth, tension=0.55] plot coordinates {
+            (-1.93, 6.5) (-1.84, 4.75) (-1.73, 3.86) (-1.62, 3.60)
+            (-1.50, 3.54) (-1.38, 3.60) (-1.27, 3.86) (-1.16, 4.75) (-1.07, 6.5)
+        };
+
+        % Grana na (-3, -2) -- maksimum u -2.5 iznosi -\frac{4}{3}\sqrt(pi) \approx -2.36
+        \draw[blue!75!black, very thick, smooth, tension=0.55] plot coordinates {
+            (-2.94, -6.2) (-2.84, -3.85) (-2.73, -2.76) (-2.62, -2.44)
+            (-2.50, -2.36) (-2.38, -2.44) (-2.27, -2.76) (-2.16, -3.85) (-2.06, -6.2)
+        };
+
+        % Grana na (-4, -3) -- minimum u -3.5 iznosi \approx 3.14
+        \draw[blue!75!black, very thick, smooth, tension=0.55] plot coordinates {
+            (-3.95, 6.5) (-3.85, 4.6) (-3.74, 3.52) (-3.62, 3.21)
+            (-3.50, 3.14) (-3.38, 3.21) (-3.26, 3.52) (-3.15, 4.6) (-3.05, 6.5)
+        };
+
+        % Grana na (-5, -4) -- maksimum u -4.5 iznosi \approx -0.21
+        \draw[blue!75!black, very thick, smooth, tension=0.55] plot coordinates {
+            (-4.97, -6.2) (-4.91, -2.3) (-4.80, -0.68) (-4.66, -0.28)
+            (-4.50, -0.21) (-4.34, -0.28) (-4.20, -0.68) (-4.09, -2.3) (-4.03, -6.2)
+        };
+
+        % Grana na (-6, -5) -- minimum u -5.5 iznosi \approx 0.04
+        \draw[blue!75!black, very thick, smooth, tension=0.55] plot coordinates {
+            (-5.98, 6.5) (-5.93, 2.2) (-5.83, 0.42) (-5.68, 0.08)
+            (-5.50, 0.04) (-5.32, 0.08) (-5.17, 0.42) (-5.07, 2.2) (-5.02, 6.5)
+        };
+
+        % Karakteristične tačke (savršeni krugovi)
+        \node[circle, fill=blue!75!black, inner sep=1.5pt] at (1, 1) {};
+        \node[circle, fill=blue!75!black, inner sep=1.5pt] at (2, 1) {};
+        \node[circle, fill=blue!75!black, inner sep=1.5pt] at (3, 2) {};
+        \node[circle, fill=blue!75!black, inner sep=1.5pt] at (4, 6) {};
+        \node[circle, fill=red!70!black, inner sep=1.6pt] at (1.4616, 0.8856) {};
+    \end{scope}
+
+    % Ose
+    \draw[->, thick] (-6.3, 0) -- (6.3, 0) node[right] {$\alpha$};
+    \draw[->, thick] (0, -5.7) -- (0, 6.4) node[above] {$y = \widetilde{\Gamma}(\alpha)$};
+
+    % Podeoci na x-osi (negativni)
+    \foreach \k in {-1, -2, -3, -4, -5, -6} {
+        \draw[thick] (\k, -0.14) -- (\k, 0.14);
+        \node[below, font=\footnotesize] at (\k, -0.16) {$\k$};
+    }
+    \draw[red!70!black, thick] (1.4616, -0.14) -- (1.4616, 0.14)
+        node[below=12pt, font=\footnotesize] {$c$};
+    \node[below left, font=\footnotesize] at (0, 0) {$0$};
+
+    % Podeoci na x-osi (pozitivni)
+    \foreach \x in {1, 2, 3, 4, 5, 6} {
+        \draw[thick] (\x, -0.14) -- (\x, 0.14) node[below=12pt, font=\footnotesize] {$\x$};
+    }
+
+    % Podeoci na y-osi
+    \foreach \y in {1, 2, 3, 4, 5, 6} {
+        \draw[thick] (-0.08, \y) -- (0.08, \y);
+        \node[left=3pt, font=\footnotesize] at (0, \y) {$\y$};
+    }
+    \foreach \y in {-5, -4, -3, -2, -1} {
+        \draw[thick] (-0.08, \y) -- (0.08, \y);
+        \node[right=3pt, font=\footnotesize] at (0, \y) {$\y$};
+    }
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}
+Važe sledeće formule:
+\begin{enumerate}
+    \item[a)] $\displaystyle \Gamma(\alpha) = \lim_{n \to \infty} n^\alpha \frac{(n - 1)!}{\alpha(\alpha + 1)\cdots(\alpha + n - 1)}$ \quad (Ojler-Gausova formula);
+    \item[b)] $\displaystyle \Gamma(\alpha)\Gamma(1 - \alpha) = \frac{\pi}{\sin (\pi\alpha)}$, \quad $\alpha \in (0, 1)$ \quad (formula dopunjavanja);
+    \item[c)] $\displaystyle \Gamma\!\left(\frac{1}{2}\right) = \sqrt{\pi}$;
+    \item[d)] $\displaystyle \Gamma(\alpha) = \sqrt{2\pi}\,\alpha^{\alpha - \frac{1}{2}}\,e^{-\alpha + \frac{\theta(\alpha)}{12\alpha}}$, \quad $\theta(\alpha) \in (0, 1)$ \quad (Stirlingova formula);
+    \item[e)] $\displaystyle n! \sim \sqrt{2\pi n}\left(\frac{n}{e}\right)^n$.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Beta funkcija}
+
+Posmatrajmo nesvojstveni integral
+\[
+    \int_0^1 x^{\alpha - 1}(1 - x)^{\beta - 1}\,dx
+\]
+za realne parametre $\alpha$ i $\beta$.
+U slučaju da integral konvergira, vrednost integrala zavisi od $\alpha$ i $\beta$, pa ćemo integral označiti \[B(\alpha, \beta) = \int_0^1 x^{\alpha - 1}(1 - x)^{\beta - 1}\,dx\] i reći ćemo da je to \textbf{beta funkcija}.
+
+\begin{theorem}\
+\begin{enumerate}
+    \item[a)] Integral $B(\alpha, \beta)$ konvergira ako je $\alpha > 0,\; \beta > 0$.
+    \item[b)] Važi $B(\alpha, \beta) = B(\beta, \alpha)$ za svako $\alpha, \beta > 0$.
+    \item[c)] Važi $B(\alpha, \beta) = \dfrac{\alpha - 1}{\alpha + \beta - 1}\,B(\alpha - 1, \beta)$ za svako $\alpha > 1,\; \beta > 0$.
+    \item[d)] Važi $B(\alpha, \beta) = \displaystyle \int_0^{+\infty} \frac{t^{\alpha - 1}}{(1 + t)^{\alpha + \beta}}\,dt$.
+    \item[e)] Važi $B(\alpha, \beta) = \dfrac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha + \beta)}$ za $\alpha > 0,\; \beta > 0$.
+    \item[f)] Važi $B(m, n) = \dfrac{(m - 1)!(n - 1)!}{(m + n - 1)!}$ za $m, n \in \mathbb{N}$.
+    \item[g)] Važi $B(\alpha, 1 - \alpha) = \dfrac{\pi}{\sin \pi\alpha}$ za $\alpha \in (0, 1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}
+    \item[a)] Singulariteti su $x = 0$ i $x = 1$. Zbog singulariteta $x = 0$,
+    \[
+        \frac{1}{x^{1 - \alpha}} \cdot (1 - x)^{\beta - 1} \sim \frac{1}{x^{1 - \alpha}} \quad (x \to 0_+),
+    \]
+    imamo da integral konvergira kada $1 - \alpha < 1$, to jest $\alpha > 0$. Zbog singulariteta $x = 1$,
+    \[
+        \frac{x^{\alpha - 1}}{(1 - x)^{1 - \beta}} \sim \frac{1}{(1 - x)^{1 - \beta}} \quad (x \to 1_-),
+    \]
+    imamo da integral konvergira kada $1 - \beta < 1$, to jest $\beta > 0$. Dobili smo da integral konvergira akko $\alpha > 0,\; \beta > 0$.
+
+    \item[b)] Važi
+    \[
+        B(\alpha, \beta) = \int_0^1 x^{\alpha - 1}(1 - x)^{\beta - 1}\,dx
+        = \left(
+            \begin{aligned}
+                1 - x &= t \\
+                dx &= -dt
+            \end{aligned}
+        \right)
+        = -\int_1^0 (1 - t)^{\alpha - 1} t^{\beta - 1}\,dt = B(\beta, \alpha)
+    \]
+    za svako $\alpha, \beta > 0$.
+
+    \item[c)] Za $\alpha > 1$ i $\beta > 0$ imamo
+    \begin{align*}
+        B(\alpha, \beta) &= \int_0^1 x^{\alpha - 1}(1 - x)^{\beta - 1}\,dx \\
+        &= \left(
+            \begin{aligned}
+                u &= x^{\alpha - 1} & \implies du &= (\alpha - 1)x^{\alpha - 2}\,dx \\
+                dv &= (1 - x)^{\beta - 1}\,dx & \implies v &= -\frac{(1 - x)^\beta}{\beta}
+            \end{aligned}
+        \right) \\
+        &= \left. -\frac{1}{\beta} x^{\alpha - 1}(1 - x)^\beta \right|_0^1 + \frac{1}{\beta}(\alpha - 1)\int_0^1 x^{\alpha - 2}(1 - x)^\beta\,dx \\
+        &= \frac{\alpha - 1}{\beta}\int_0^1 x^{\alpha - 2}(1 - x)^\beta\,dx
+         = \frac{\alpha - 1}{\beta}\int_0^1 x^{\alpha - 2}(1 - x)^{\beta - 1}(1 - x)\,dx \\
+        &= \frac{\alpha - 1}{\beta}\left(\int_0^1 x^{\alpha - 2}(1 - x)^{\beta - 1}\,dx - \int_0^1 x^{\alpha - 1}(1 - x)^{\beta - 1}\,dx\right) \\
+        &= \frac{\alpha - 1}{\beta}\big(B(\alpha - 1, \beta) - B(\alpha, \beta)\big).
+    \end{align*}
+    Odavde $\left(1 + \frac{\alpha - 1}{\beta}\right)B(\alpha, \beta) = \frac{\alpha - 1}{\beta}B(\alpha - 1, \beta)$, pa je
+    \[
+        B(\alpha, \beta) = \frac{\alpha - 1}{\alpha + \beta - 1}\,B(\alpha - 1, \beta).
+    \]
+
+    \item[d)] Imamo
+    \begin{align*}
+        B(\alpha, \beta) &= \int_0^1 x^{\alpha - 1}(1 - x)^{\beta - 1}\,dx
+        = \left(
+            \begin{aligned}
+                x &= \frac{t}{1 + t} \\
+                dx &= \frac{1}{(1 + t)^2}\,dt
+            \end{aligned}
+        \right) \\
+        &= \int_0^{+\infty} \left(\frac{t}{1 + t}\right)^{\alpha - 1} \left(\frac{1}{1 + t}\right)^{\beta - 1} \frac{dt}{(1 + t)^2}
+         = \int_0^{+\infty} \frac{t^{\alpha - 1}}{(1 + t)^{\alpha + \beta}}\,dt.
+    \end{align*}
+
+    \item[e)] Ovaj deo stava nećemo dokazati.
+
+    \item[f)] Za $m, n \in \mathbb{N}$, na osnovu e),
+    \[
+        B(m, n) = \frac{\Gamma(m)\Gamma(n)}{\Gamma(m + n)} = \frac{(m - 1)!(n - 1)!}{(m + n - 1)!}.
+    \]
+
+    \item[g)] Za $\alpha \in (0, 1)$,
+    \[
+        B(\alpha, 1 - \alpha) = \frac{\Gamma(\alpha)\Gamma(1 - \alpha)}{\Gamma(\alpha + 1 - \alpha)} = \Gamma(\alpha)\Gamma(1 - \alpha) = \frac{\pi}{\sin \pi\alpha}.
+    \]
+    Za $\alpha = \frac{1}{2}$ dobijamo $B\!\left(\frac{1}{2}, \frac{1}{2}\right) = \pi$.
+\end{enumerate}
+\end{proof}

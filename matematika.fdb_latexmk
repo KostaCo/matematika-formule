@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797683625.64612 "/home/kosta/Projects/matematika-formule/matematika.tex" "matematika.pdf" "matematika" 1797683633.2491 0
+["pdflatex"] 1797697329.35587 "/home/kosta/Projects/matematika-formule/matematika.tex" "matematika.pdf" "matematika" 1797697337.17791 0
   "/etc/texmf/web2c/texmf.cnf" 1779652215.19533 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/kosta/Projects/matematika-formule/matematika.tex" 1797678052.3462 341612 6d0d0aa3642e484c81057ff07e1aedc9 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/cmsrb/cmsrbt1.enc" 1586730458 2157 57b150f99c9d61d6c444b4cace336027 ""
@@ -245,11 +245,11 @@
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1779652292 3643082 d718a7a87975810f30f4b2fa7adae9db ""
   "literatura/literatura.tex" 1796062527.29378 1306 91a51f226247c3657ed8235e9d0dbc88 ""
   "matematicka_analiza/analiza_jedne_promenljive/neodredjeni_integral/neodredjeni_integral.tex" 1796062826.66233 25065 5ed037604cbbf6a84e1fa530f061ffdc ""
-  "matematicka_analiza/analiza_jedne_promenljive/odredjeni_integral/odredjeni_integral.tex" 1797683625.45839 162034 4362ec929fb98443a944def798dc586d ""
-  "matematika.aux" 1797683633.12351 51458 5eb5a31520acf61a2db2830bdb7d6006 "pdflatex"
-  "matematika.out" 1797683633.12751 54423 ef665aaed619841879a64305397120ab "pdflatex"
+  "matematicka_analiza/analiza_jedne_promenljive/odredjeni_integral/odredjeni_integral.tex" 1797697329.16684 178041 7c2cadf16decbf27d30f46d345de8b6a ""
+  "matematika.aux" 1797697337.07018 51593 21537abbcff23f0fb6401afd68d7ee4a "pdflatex"
+  "matematika.out" 1797697337.07363 54597 48df22d0cf7dcf7cb709e54d849be0cc "pdflatex"
   "matematika.tex" 1797678052.3462 341612 6d0d0aa3642e484c81057ff07e1aedc9 ""
-  "matematika.toc" 1797683633.12821 28546 5ffbc4e32e13fe093568a580ca800696 "pdflatex"
+  "matematika.toc" 1797697337.07418 28640 147ef5a9ed9dcbdf01de4f9c2e81e069 "pdflatex"
   "slike/Mittelwertsatz6.svg.png" 1783337122.88671 126270 22f4e7dd1b9fe7c29ce41cb8bb81359b ""
   "slike/konike.png" 1791975638.75916 188029 43bd2190cb005b01442190b6a2473ec9 ""
   "slike/kruzniKonus.png" 1791975085.21144 114266 b3321344e6b3186ca8acb4deb2a07f82 ""
