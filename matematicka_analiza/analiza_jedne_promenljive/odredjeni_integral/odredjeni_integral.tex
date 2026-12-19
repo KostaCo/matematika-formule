@@ -2575,3 +2575,949 @@ pa sledi
     = 2\pi r \int_{-r}^{r} dx
     = 2\pi r \cdot 2r = 4r^2 \pi.
 \]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Nesvojstveni integral}
+
+Neophodan uslov da bi funkcija bila Riman-integrabilna jeste da je definisana na segmentu $[a,b]$ i da je ograničena. Znači, ispitivali smo da li postoji integral (Rimanov) samo za funkcije koje su definisane na segmentu i ograničene. Proširićemo pojam integrala tako što ćemo posmatrati i funkcije koje nisu ograničene i funkcije koje su definisane na $[a,b)$, $(a,b)$ ili $(a,b]$, gde su $a,b \in \mathbb{R} \cup \{\pm\infty\}$.
+
+\begin{definition}
+Neka je funkcija $f$ definisana na $[a,b)$, $b \in \mathbb{R}$ i neka je $f \in R[a,\beta]$ za svako $\beta \in (a,b)$. Granična vrednost
+\[
+    \lim_{\beta \to b_-} \int_a^\beta f(x)\,dx
+\]
+se naziva \textbf{nesvojstveni integral} funkcije $f$ na intervalu $[a,b)$ i označava sa $\int_a^b f(x)\,dx$ (jednak je graničnoj vrednosti Rimanovih integrala).
+Za tačku $x = b$ kažemo da je \textbf{singularitet}.
+Ako postoji konačan limes $\lim_{\beta \to b_-} \int_a^\beta f(x)\,dx$, kažemo da integral $\int_a^b f(x)\,dx$ \textbf{konvergira}, a ako ne postoji konačan limes, kažemo da $\int_a^b f(x)\,dx$ \textbf{divergira}.
+\end{definition}
+
+U slučaju da je $f \in R[a,b]$, Rimanov integral $\int_a^b f(x)\,dx$ se poklapa sa definicijom nesvojstvenog integrala (Rimanov integral je jednak nesvojstvenom za svaku Riman-integrabilnu funkciju).
+
+\medskip
+
+Slično se definiše i nesvojstveni integral sa singularitetom u $x = a$:
+\[
+    \int_a^b f(x)\,dx = \lim_{\alpha \to a_+} \int_\alpha^b f(x)\,dx
+\]
+za $f \in R[\alpha,b]$ za svako $\alpha \in (a,b)$.
+
+\begin{example}
+Ispitati konvergenciju integrala \[ \int_0^1 \frac{1}{x^p}\,dx\] u zavisnosti od realnog parametra $p$.
+\end{example}
+
+Ako je $p \le 0$, funkcija $f(x) = \frac{1}{x^p}$ je neprekidna na $[0,1]$, pa je i Riman-integrabilna. Odavde integral $\int_0^1 \frac{1}{x^p}\,dx$ konvergira. U ovom slučaju nemamo singularitet.
+
+Ako je $p > 0$, funkcija $f(x) = \frac{1}{x^p}$ nije definisana u $x = 0$, a neprekidna je na $(0,1]$. Singularitet je $x = 0$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+    \draw[->, thick] (-0.3, 0) -- (1.8, 0) node[right] {$x$};
+    \draw[->, thick] (0, -0.3) -- (0, 2.2) node[above] {$y$};
+    
+    \draw[thick, domain=0.22:1.2, smooth, variable=\x] plot ({\x}, {0.45/\x});
+    \draw[dashed] (1.2, 0) -- (1.2, 0.375);
+    \draw[thick] (1.2, -0.05) -- (1.2, 0.05) node[below=4pt] {$1$};
+    \draw[thick] (-0.05, 1.0) -- (0.05, 1.0) node[left=4pt] {$1$};
+    \node[below left] at (0, 0) {$0$};
+\end{tikzpicture}
+\end{center}
+
+Potrebno je ispitati da li postoji $\lim_{\alpha \to 0_+} \int_\alpha^1 \frac{1}{x^p}\,dx$. Za $p > 0$ važi:
+\[
+    \int_\alpha^1 \frac{1}{x^p}\,dx =
+    \begin{cases}
+        \left. \ln x \right|_\alpha^1, & p = 1, \\[6pt]
+        \left. \dfrac{x^{-p+1}}{-p+1} \right|_\alpha^1, & p \in (0,1) \cup (1,+\infty)
+    \end{cases}
+    =
+    \begin{cases}
+        -\ln \alpha, & p = 1, \\[6pt]
+        \dfrac{1}{1-p}\left(1 - \alpha^{1-p}\right), & p \in (0,1) \cup (1,+\infty).
+    \end{cases}
+\]
+Za $p = 1$, $\lim_{\alpha \to 0_+} (-\ln \alpha) = +\infty$, pa nesvojstveni integral $\int_0^1 \frac{1}{x}\,dx$ divergira.
+
+Za $p \ne 1$,
+\[
+    \lim_{\alpha \to 0_+} \int_\alpha^1 \frac{1}{x^p}\,dx = \lim_{\alpha \to 0_+} \frac{1}{1-p}\left(1 - \alpha^{1-p}\right) =
+    \begin{cases}
+        \dfrac{1}{1-p}, & p \in (0,1), \\[6pt]
+        +\infty, & p > 1,
+    \end{cases}
+\]
+pa integral $\int_0^1 \frac{1}{x^p}\,dx$ konvergira ako i samo ako $p \in (0,1)$.
+
+Dakle, $\displaystyle \int_0^1 \frac{1}{x^p}\,dx$ konvergira ako i samo ako $p < 1$.
+
+\subsubsection*{Geometrijska interpretacija (za slučaj $p > 0$)}
+
+S obzirom na to da je funkcija $f(x) = \frac{1}{x^p}$ neprekidna na $(0,1]$, ona je i Riman-integrabilna na svakom segmentu $[\alpha, 1] \subset (0,1]$. Rimanov integral $\int_\alpha^1 \frac{1}{x^p}\,dx$ možemo posmatrati kao površinu krivolinijskog trapeza:
+\[
+    P = \int_\alpha^1 f(x)\,dx.
+\]
+Konvergencija integrala u ovom slučaju je ekvivalentna egzistenciji granične vrednosti površina kada $\alpha \to 0_+$.
+
+\begin{center}
+\begin{tikzpicture}[xscale=3, yscale=1.5]
+    % Levo: jedan segment [alpha, 1]
+    \begin{scope}
+        \draw[->, thick] (-0.3, 0) -- (2.0, 0) node[right] {$x$};
+        \draw[->, thick] (0, -0.3) -- (0, 2.0) node[above] {$y$};
+        \fill[red!20, domain=0.6:1.4, smooth, variable=\x] (0.6,0) -- plot ({\x}, {0.8/\x}) -- (1.4,0) -- cycle;
+        \draw[thick, domain=0.38:1.4, smooth, variable=\x] plot ({\x}, {0.8/\x});
+        \draw[dashed] (0.6, 0) -- (0.6, 1.33);
+        \draw[dashed] (1.4, 0) -- (1.4, 0.57);
+        \draw[thick] (0.6, -0.05) -- (0.6, 0.05) node[below=4pt] {$\alpha$};
+        \draw[thick] (1.4, -0.05) -- (1.4, 0.05) node[below=4pt] {$1$};
+        \node at (1.0, 0.45) {$P$};
+    \end{scope}
+
+    % Desno: alpha -> 0+
+    \begin{scope}[xshift=2.8cm]
+        \draw[->, thick] (-0.3, 0) -- (2.0, 0) node[right] {$x$};
+        \draw[->, thick] (0, -0.3) -- (0, 2.0) node[above] {$y$};
+        \draw[thick, domain=0.38:1.4, smooth, variable=\x] plot ({\x}, {0.8/\x});
+        \draw[dashed] (0.45, 0) -- (0.45, 1.78);
+        \draw[dashed] (0.75, 0) -- (0.75, 1.07);
+        \draw[dashed] (1.4, 0) -- (1.4, 0.57);
+        \draw[thick] (0.45, -0.05) -- (0.45, 0.05) node[below=4pt] {$\alpha$};
+        \draw[thick] (0.75, -0.05) -- (0.75, 0.05) node[below=4pt] {$\alpha$};
+        \draw[thick] (1.4, -0.05) -- (1.4, 0.05) node[below=4pt] {$1$};
+        \draw[thick] (-0.05, 1.0) -- (0.05, 1.0) node[left=4pt] {$1$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+    \item U slučaju $p \in (0,1)$, površina ispod grafika a iznad $x$-ose je konačna: $P = \dfrac{1}{1-p}$.
+    \item U slučaju $p \ge 1$, površina ispod grafika a iznad $x$-ose je „beskonačna“: $P = +\infty$.
+    \item U slučaju $p = 0$, $P = 1$ (jedinični kvadrat na $[0,1]$).
+    \item U slučaju $p < 0$, $P = \dfrac{1}{1-p}$ (konkavna ili konveksna kriva kroz koordinatni početak).
+\end{itemize}
+
+Dakle, ako posmatramo funkcije $f_1(x) = \frac{1}{\sqrt{x}}$, $f_2(x) = \frac{1}{x}$, $f_3(x) = \frac{1}{x^2}$, sve tri funkcije imaju slične grafike ($f_1 \le f_2 \le f_3$ na $(0,1]$). Ispod grafika $f_1$ je konačna površina, a ispod $f_2$ i $f_3$ je beskonačna.
+
+\begin{center}
+\begin{tikzpicture}[xscale=3.5, yscale=1.5]
+    \draw[->, thick] (-0.3, 0) -- (1.8, 0) node[right] {$x$};
+    \draw[->, thick] (0, -0.3) -- (0, 2.2) node[above] {$y$};
+    
+    \draw[thick, domain=0.22:1.2, smooth, variable=\x] plot ({\x}, {0.5/\x^0.5});
+    \draw[thick, domain=0.22:1.2, smooth, variable=\x] plot ({\x}, {0.5/\x});
+    \draw[thick, domain=0.40:1.2, smooth, variable=\x] plot ({\x}, {0.5/\x^1.6});
+    
+    \node[above left] at (0.3, 1.0) {$f_1$};
+    \node[left] at (0.28, 1.75) {$f_2$};
+    \node[right] at (0.45, 1.95) {$f_3$};
+    
+    \draw[dashed] (1.2, 0) -- (1.2, 0.42);
+    \draw[thick] (1.2, -0.05) -- (1.2, 0.05) node[below=4pt] {$1$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definition}
+Neka je $f : [a, +\infty) \to \mathbb{R}$ i $f \in R[a,\beta]$ za svako $\beta \in (a, +\infty)$. Granična vrednost
+\[
+    \lim_{\beta \to +\infty} \int_a^\beta f(x)\,dx
+\]
+se naziva \textbf{nesvojstveni integral} funkcije $f$ na $[a, +\infty)$ i označava sa $\int_a^{+\infty} f(x)\,dx$. Kažemo da je $+\infty$ \textbf{singularitet}.
+Slično se definiše i nesvojstveni integral funkcije $f$ na $(-\infty, a]$ (singularitet je $-\infty$).
+Ako postoji konačan limes $\lim_{\beta \to +\infty} \int_a^\beta f(x)\,dx$, kažemo da integral $\int_a^{+\infty} f(x)\,dx$ \textbf{konvergira}, a ako ne postoji konačan, kažemo da \textbf{divergira}.
+\end{definition}
+
+\begin{example}
+Ispitati konvergenciju integrala $\displaystyle \int_0^{+\infty} \frac{dx}{1+x^2}$.
+\end{example}
+
+Funkcija $f(x) = \frac{1}{1+x^2}$ je definisana na $[0, +\infty)$ i Riman-integrabilna na $[0, \beta]$ za svako $\beta \in (0, +\infty)$. Odavde:
+\[
+    \lim_{\beta \to +\infty} \int_0^\beta \frac{dx}{1+x^2} = \lim_{\beta \to +\infty} \left. \operatorname{arctg} x \right|_0^\beta = \lim_{\beta \to +\infty} \operatorname{arctg} \beta = \frac{\pi}{2}.
+\]
+Dakle, integral $\displaystyle \int_0^{+\infty} \frac{dx}{1+x^2}$ konvergira.
+
+\begin{example}
+Ispitati konvergenciju integrala $\displaystyle \int_1^{+\infty} \frac{1}{x^p}\,dx$ u zavisnosti od realnog parametra $p$.
+\end{example}
+
+Neka je $f : [1, +\infty) \to \mathbb{R}$, $f(x) = \frac{1}{x^p}$. Funkcija $f$ je Riman-integrabilna na svakom segmentu $[1,\beta]$ (jer je $f$ neprekidna). Potrebno je ispitati da li postoji $\lim_{\beta \to +\infty} \int_1^\beta f(x)\,dx$.
+
+Imamo:
+\[
+    \int_1^\beta f(x)\,dx = \int_1^\beta \frac{1}{x^p}\,dx =
+    \begin{cases}
+        \left. \ln x \right|_1^\beta, & p = 1, \\[6pt]
+        \left. \dfrac{x^{-p+1}}{-p+1} \right|_1^\beta, & p \ne 1
+    \end{cases}
+    =
+    \begin{cases}
+        \ln \beta, & p = 1, \\[6pt]
+        \dfrac{1}{1-p}\left(\beta^{1-p} - 1\right), & p \ne 1.
+    \end{cases}
+\]
+Za $p = 1$, $\lim_{\beta \to +\infty} \int_1^\beta \frac{1}{x}\,dx = \lim_{\beta \to +\infty} \ln \beta = +\infty$, pa nesvojstveni integral $\int_1^{+\infty} \frac{1}{x}\,dx$ divergira.
+
+Za $p \ne 1$,
+\[
+    \lim_{\beta \to +\infty} \int_1^\beta \frac{1}{x^p}\,dx = \lim_{\beta \to +\infty} \frac{1}{1-p}\left(\beta^{1-p} - 1\right) =
+    \begin{cases}
+        \dfrac{1}{p-1}, & p > 1, \\[6pt]
+        +\infty, & p < 1,
+    \end{cases}
+\]
+pa integral $\int_1^{+\infty} \frac{1}{x^p}\,dx$ konvergira ako i samo ako $p > 1$.
+
+Dakle, $\displaystyle \int_1^{+\infty} \frac{1}{x^p}\,dx$ konvergira ako i samo ako $p > 1$.
+
+\subsubsection*{Geometrijska interpretacija}
+
+S obzirom na to da je funkcija $f(x) = \frac{1}{x^p}$ neprekidna i pozitivna na $[1, +\infty)$, Rimanov integral $\int_1^\beta \frac{1}{x^p}\,dx$ možemo posmatrati kao površinu krivolinijskog trapeza $P = \int_1^\beta \frac{1}{x^p}\,dx$. Konvergencija integrala u ovom slučaju je ekvivalentna egzistenciji granične vrednosti površina kada $\beta \to +\infty$.
+
+\begin{itemize}
+    \item U slučaju $p > 1$, „površina“ ispod grafika a iznad $x$-ose je konačna: $P = \dfrac{1}{p-1}$.
+    \item U slučaju $p \in (0,1]$, „površina“ ispod grafika a iznad $x$-ose je „beskonačna“: $P = +\infty$.
+    \item U slučaju $p = 0$, $P = +\infty$ (imamo beskonačnu traku visine $1$).
+    \item U slučaju $p < 0$, $P = +\infty$.
+\end{itemize}
+
+Dakle, ako posmatramo funkcije $f_1(x) = \frac{1}{\sqrt{x}}$, $f_2(x) = \frac{1}{x}$ i $f_3(x) = \frac{1}{x^2}$, sve tri funkcije imaju slične grafike ($f_3 \le f_2 \le f_1$ na $[1,+\infty)$). Ispod grafika $f_3$ je konačna površina, a ispod $f_2$ i $f_1$ je beskonačna.
+
+\begin{center}
+\begin{tikzpicture}[xscale=3.5, yscale=2.1]
+    \draw[->, thick] (-0.3, 0) -- (2.5, 0) node[right] {$x$};
+    \draw[->, thick] (0, -0.3) -- (0, 2.5) node[above] {$y$};
+    
+    \draw[thick, domain=0.6:2.2, smooth, variable=\x] plot ({\x}, {0.9/\x^0.5}) node[right] {$f_1$};
+    \draw[thick, domain=0.6:2.2, smooth, variable=\x] plot ({\x}, {0.9/\x}) node[right] {$f_2$};
+    \draw[thick, domain=0.6:2.2, smooth, variable=\x] plot ({\x}, {0.9/\x^2}) node[right] {$f_3$};
+    
+    \draw[dashed] (0.6, 0) -- (0.6, 2.5);
+    \draw[thick] (0.6, -0.05) -- (0.6, 0.05) node[below=4pt] {$1$};
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}
+Neka je funkcija $f$ definisana na $[a, +\infty)$ i neka je Riman-integrabilna na svakom segmentu $[a,\beta]$, $\beta \in (a, +\infty)$.
+\begin{enumerate}
+    \item[a)] Ako je $\lim_{x \to +\infty} f(x) = +\infty$ ili $\lim_{x \to +\infty} f(x) = -\infty$, onda $\int_a^{+\infty} f(x)\,dx$ divergira.
+    \item[b)] Ako je $\lim_{x \to +\infty} f(x) = A \ne 0$, onda $\int_a^{+\infty} f(x)\,dx$ divergira.
+\end{enumerate}
+\end{theorem}
+
+Navedimo neke osobine nesvojstvenog integrala $\int_a^b f(x)\,dx$, gde je $b \in \overline{\mathbb{R}}$ singularitet ($f \in R[a,\beta]$ za svako $\beta \in (a,b)$). Osobine važe i kada je donja granica singularitet.
+
+\begin{theorem}
+\begin{enumerate}
+    \item[a)] Ako integrali $\int_a^b f(x)\,dx$ i $\int_a^b g(x)\,dx$ konvergiraju, onda je
+    \[
+        \int_a^b (\alpha f(x) + \lambda g(x))\,dx = \alpha \int_a^b f(x)\,dx + \lambda \int_a^b g(x)\,dx
+    \]
+    za svako $\alpha, \lambda \in \mathbb{R}$.
+    \item[b)] Neka je $a < c < b$ i neka je $\int_a^b f(x)\,dx$ nesvojstveni sa singularitetom $b$. Integral $\int_a^b f(x)\,dx$ konvergira ako i samo ako $\int_c^b f(x)\,dx$ konvergira, i važi:
+    \[
+        \int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx.
+    \]
+    \item[c)] Ako su $f$ i $g$ glatke i postoji konačan $\lim_{x \to b} f(x)g(x)$, onda $\int_a^b f(x)g'(x)\,dx$ konvergira ako i samo ako $\int_a^b g(x)f'(x)\,dx$ konvergira, i važi:
+    \[
+        \int_a^b f(x)g'(x)\,dx = \left. f(x)g(x) \right|_a^b - \int_a^b g(x)f'(x)\,dx.
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}
+    \item[a)] Za svako $\beta \in (a,b)$ važi (osobina Rimanovog integrala):
+    \[
+        \int_a^\beta (\alpha f(x) + \lambda g(x))\,dx = \alpha \int_a^\beta f(x)\,dx + \lambda \int_a^\beta g(x)\,dx.
+    \]
+    Kada pustimo $\beta \to b$, dobijamo jednakost.
+    \item[b)] Za svako $\beta \in (c,b)$ važi (osobina Rimanovog integrala):
+    \[
+        \int_a^\beta f(x)\,dx = \int_a^c f(x)\,dx + \int_c^\beta f(x)\,dx.
+    \]
+    Kada pustimo $\beta \to b$, dobijamo jednakost.
+    \item[c)] Za svako $\beta \in (a,b)$ važi (parcijalna integracija kod Rimanovog integrala):
+    \[
+        \int_a^\beta f(x)g'(x)\,dx = \left. f(x)g(x) \right|_a^\beta - \int_a^\beta f'(x)g(x)\,dx.
+    \]
+    Kada pustimo $\beta \to b$, dobijamo:
+    \[
+        \lim_{\beta \to b} \int_a^\beta f(x)g'(x)\,dx = \lim_{\beta \to b} \left( \left. f(x)g(x) \right|_a^\beta - \int_a^\beta f'(x)g(x)\,dx \right).
+    \]
+    Kako postoji $\lim_{\beta \to b} \left. f(x)g(x) \right|_a^\beta$, granična vrednost $\lim_{\beta \to b} \int_a^\beta f(x)g'(x)\,dx$ postoji ako i samo ako granična vrednost $\lim_{\beta \to b} \int_a^\beta f'(x)g(x)\,dx$ postoji.
+\end{enumerate}
+\end{proof}
+
+\begin{definition}
+\begin{enumerate}
+    \item[a)] Neka je funkcija $f$ definisana na $(a,b)$ ($a < b$, $a$ može biti $-\infty$, $b$ može biti $+\infty$) i neka je $f \in R[\alpha, \beta]$ za svako $[\alpha, \beta] \subset (a,b)$. Integral $\int_a^b f(x)\,dx$ konvergira ako konvergiraju integrali
+    \[
+        \int_a^c f(x)\,dx \quad \text{i} \quad \int_c^b f(x)\,dx
+    \]
+    za neko $c \in (a,b)$. (Konvergencija ne zavisi od tačke $c$.)
+    \item[b)] Neka je $a < a_1 < a_2 < \dots < a_n < b$ i neka integral $\int_a^b f(x)\,dx$ ima singularitete u tačkama $a, a_1, \dots, a_n, b$. Integral $\int_a^b f(x)\,dx$ konvergira ako sledeći integrali konvergiraju:
+    \[
+        \int_a^{c_1} f(x)\,dx, \quad \int_{c_1}^{a_1} f(x)\,dx, \quad \int_{a_1}^{c_2} f(x)\,dx, \quad \dots, \quad \int_{a_n}^{c_{n+1}} f(x)\,dx \quad \text{i} \quad \int_{c_{n+1}}^b f(x)\,dx
+    \]
+    za neki izbor tačaka $c_1, c_2, \dots, c_{n+1}$ ($a < a_1 < c_1 < \dots < c_n < a_n < c_{n+1} < b$).
+\end{enumerate}
+\end{definition}
+
+\begin{example}
+Ispitati konvergenciju sledećih integrala:
+\[
+    \text{a)} \int_{-\infty}^{+\infty} e^{-|x|}\,dx \qquad
+    \text{b)} \int_0^{+\infty} \frac{1}{x^p}\,dx \qquad
+    \text{c)} \int_{-1}^1 \frac{1}{x}\,dx.
+\]
+\end{example}
+
+\begin{enumerate}
+    \item[a)] Singulariteti su $-\infty$ i $+\infty$. Odavde, integral $\int_{-\infty}^{+\infty} e^{-|x|}\,dx$ konvergira ako konvergiraju integrali
+    \[
+        I_1 = \int_{-\infty}^0 e^{-|x|}\,dx \quad \text{i} \quad I_2 = \int_0^{+\infty} e^{-|x|}\,dx.
+    \]
+    Važi:
+    \[
+        \lim_{\beta \to +\infty} \int_0^\beta e^{-|x|}\,dx = \lim_{\beta \to +\infty} \int_0^\beta e^{-x}\,dx = \lim_{\beta \to +\infty} \left. \left(-e^{-x}\right) \right|_0^\beta = \lim_{\beta \to +\infty} \left(-e^{-\beta} + 1\right) = 1
+    \]
+    i
+    \[
+        \lim_{\beta \to -\infty} \int_\beta^0 e^{-|x|}\,dx = \lim_{\beta \to -\infty} \int_\beta^0 e^{-(-x)}\,dx = \lim_{\beta \to -\infty} \int_\beta^0 e^x\,dx = \lim_{\beta \to -\infty} \left(1 - e^\beta\right) = 1.
+    \]
+    Prema tome, $I_1$ i $I_2$ konvergiraju, pa i integral $\displaystyle \int_{-\infty}^{+\infty} e^{-|x|}\,dx$ konvergira (i jednak je $2$).
+
+    \item[b)] Ako je $p > 0$, singulariteti su $x = 0$ i $+\infty$. Ako je $p \le 0$, singularitet je $+\infty$. Integral $I = \int_0^{+\infty} \frac{1}{x^p}\,dx$ konvergira ako integrali
+    \[
+        I_1 = \int_0^1 \frac{dx}{x^p} \quad \text{i} \quad I_2 = \int_1^{+\infty} \frac{dx}{x^p}
+    \]
+    konvergiraju. Dokazali smo da $I_1$ konvergira akko $p < 1$, a $I_2$ akko $p > 1$. Odavde $I$ divergira za svako $p \in \mathbb{R}$.
+
+    \item[c)] Integral $I = \int_{-1}^1 \frac{1}{x}\,dx$ ima singularitet u $x = 0$. Posmatramo:
+    \[
+        I_1 = \int_{-1}^0 \frac{1}{x}\,dx, \qquad I_2 = \int_0^1 \frac{1}{x}\,dx.
+    \]
+    Pošto $I_1$ i $I_2$ divergiraju, sledi da $I$ divergira.
+
+    \begin{center}
+    \begin{tikzpicture}[xscale=3.5, yscale=1.5]
+        \draw[->, thick] (-1.6, 0) -- (1.6, 0) node[right] {$x$};
+        \draw[->, thick] (0, -1.6) -- (0, 1.6) node[above] {$y$};
+        
+        \fill[red!20, domain=0.35:1.0, smooth, variable=\x] (0.35, 0) -- plot ({\x}, {0.45/\x}) -- (1.0, 0) -- cycle;
+        \fill[red!20, domain=-1.0:-0.35, smooth, variable=\x] (-1.0, 0) -- plot ({\x}, {0.45/\x}) -- (-0.35, 0) -- cycle;
+        
+        \draw[thick, domain=0.3:1.4, smooth, variable=\x] plot ({\x}, {0.45/\x});
+        \draw[thick, domain=-1.4:-0.3, smooth, variable=\x] plot ({\x}, {0.45/\x});
+        
+        \draw[dashed] (0.35, 0) -- (0.35, 1.29);
+        \draw[dashed] (1.0, 0) -- (1.0, 0.45);
+        \draw[dashed] (-0.35, 0) -- (-0.35, -1.29);
+        \draw[dashed] (-1.0, 0) -- (-1.0, -0.45);
+        
+        \draw[thick] (-1.0, -0.05) -- (-1.0, 0.05) node[above=4pt] {$-1$};
+        \draw[thick] (-0.35, -0.05) -- (-0.35, 0.05) node[above=2pt] {$-\alpha$};
+        \draw[thick] (0.35, -0.05) -- (0.35, 0.05) node[below=4pt] {$\alpha$};
+        \draw[thick] (1.0, -0.05) -- (1.0, 0.05) node[below=4pt] {$1$};
+    \end{tikzpicture}
+    \end{center}
+
+    Iako važi
+    \[
+        \lim_{\alpha \to 0_+} \left( \int_{-1}^{-\alpha} \frac{1}{x}\,dx + \int_\alpha^1 \frac{1}{x}\,dx \right) = \lim_{\alpha \to 0_+} 0 = 0,
+    \]
+    dokazali smo da $I$ divergira, jer da bi $I$ konvergirao, moraju \emph{oba} integrala ($I_1$ i $I_2$) da konvergiraju. S obzirom na to da je funkcija neparna, površine se anuliraju, ali to ne znači da integral konvergira.
+\end{enumerate}
+
+\subsection{Kriterijumi za konvergenciju nesvojstvenog integrala}
+
+Dosad smo ispitivali konvergenciju nekih nesvojstvenih integrala pomoću računanja granične vrednosti. Sada ćemo navesti neke kriterijume za konvergenciju.\
+
+Podsetimo se Košijevog principa egzistencije limesa. Neka je $\varphi : A \to \mathbb{R}$ i $b$ je tačka nagomilavanja skupa $A$. Tada postoji $\lim_{\beta \to b} \varphi(\beta)$ akko
+\[
+    (\forall \varepsilon > 0)\,(\exists U(b))\,(\forall x', x'' \in A)\quad \big(x', x'' \in \mathring{U}(b) \cap A \implies |\varphi(x') - \varphi(x'')| < \varepsilon\big).
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.35, >=stealth]
+    % Koordinatne ose
+    \draw[->, thick] (-0.5, 0) -- (6.0, 0) node[right] {$\beta, x$};
+    \draw[->, thick] (0, -0.4) -- (0, 4.0) node[left] {$y = \varphi(\beta)$};
+    
+    % Tačke b na x-osi i L na y-osi
+    \coordinate (b) at (3.5, 0);
+    
+    % Traka visine \varepsilon (proširena: od 1.1 do 2.7)
+    \def\ybot{1.1}
+    \def\ytop{2.7}
+    
+    % Senčenje oblasti \mathring{U}(b) \times \varepsilon-traka
+    \fill[red!10, opacity=0.8] (2.3, \ybot) rectangle (4.7, \ytop);
+    
+    % Obeležavanje okoline na x-osi
+    \fill[blue!15] (2.3, -0.15) rectangle (4.7, 0.15);
+    \draw[blue, thick] (2.3, -0.15) -- (2.3, 0.15);
+    \draw[blue, thick] (4.7, -0.15) -- (4.7, 0.15);
+    \draw[blue, <->, thick] (2.3, 0) -- (4.7, 0);
+    \node[blue, above=5pt] at (3.5, 0) {$\mathring{U}(b)$};
+    
+    % Tačka b i probušena okolina (bela tačkica u b)
+    \node[below=3pt] at (3.5, -0.05) {$b$};
+    \fill[white] (3.5, 0) circle (2.2pt);
+    \draw[black, thick] (3.5, 0) circle (2.2pt);
+    
+    % Okolina na y-osi (raspon širine \varepsilon)
+    \draw[darkgray, dashed] (0, \ybot) -- (5.1, \ybot);
+    \draw[darkgray, dashed] (0, \ytop) -- (5.1, \ytop);
+    \draw[thick] (-0.06, \ybot) -- (0.06, \ybot);
+    \draw[thick] (-0.06, \ytop) -- (0.06, \ytop);
+    
+    % Kotna strelica za \varepsilon skroz desno
+    \draw[purple, <->, thick] (5.0, \ybot) -- (5.0, \ytop)
+        node[midway, right=4pt] {$\varepsilon$};
+    
+    % Grafik funkcije \varphi (zauzima veći deo po vertikali)
+    \draw[thick, domain=1:5.3, smooth, samples=150, variable=\x] 
+        plot ({\x}, {1.9 + 0.55*sin(deg((\x-3.5)*1.7)) + 0.25*(\x-3.5)^2 - 0.12*cos(deg(3*\x))});
+    \node[] at (1.1, 3) {$\varphi$};
+    
+    % Izbor tačaka x' i x'' unutar \mathring{U}(b)
+    \pgfmathsetmacro{\xone}{2.75}
+    \pgfmathsetmacro{\xtwo}{4.2}
+    \pgfmathsetmacro{\yone}{1.9 + 0.55*sin(deg((\xone-3.5)*1.7)) + 0.25*(\xone-3.5)^2 - 0.12*cos(deg(3*\xone))}
+    \pgfmathsetmacro{\ytwo}{1.9 + 0.55*sin(deg((\xtwo-3.5)*1.7)) + 0.25*(\xtwo-3.5)^2 - 0.12*cos(deg(3*\xtwo))}
+    
+    % Vertikale od x', x'' do grafika
+    \draw[blue!70!black, dashed] (\xone, 0) -- (\xone, \yone);
+    \draw[blue!70!black, dashed] (\xtwo, 0) -- (\xtwo, \ytwo);
+    
+    \fill[blue!70!black] (\xone, 0) circle (1.6pt) node[below=2pt] {$x'$};
+    \fill[blue!70!black] (\xtwo, 0) circle (1.6pt) node[below=2pt] {$x''$};
+    
+    % Tačke na grafiku i horizontale ka y-osi
+    \fill[red!70!black] (\xone, \yone) circle (1.8pt);
+    \fill[red!70!black] (\xtwo, \ytwo) circle (1.8pt);
+    
+    \draw[red!70!black, dashed] (\xone, \yone) -- (0, \yone);
+    \draw[red!70!black, dashed] (\xtwo, \ytwo) -- (0, \ytwo);
+    
+    \node[red!70!black, left=2pt] at (0, \yone) {$\varphi(x')$};
+    \node[red!70!black, left=2pt] at (0, \ytwo) {$\varphi(x'')$};
+    
+        
+    % Vertikalne granice okoline U(b) projektovane nagore
+    \draw[blue!45!white, dotted, thick] (2.3, 0) -- (2.3, 3.3);
+    \draw[blue!45!white, dotted, thick] (4.7, 0) -- (4.7, 3.3);
+\end{tikzpicture}
+\end{center}
+Ako je $b$ konačna vrednost, postoji $\lim_{\beta \to b_-} \varphi(\beta)$ akko
+\[
+    (\forall \varepsilon > 0)\,(\exists \beta_0)\,(\forall \beta', \beta'' \in A)\quad \big(\beta', \beta'' \in (\beta_0, b) \cap A \implies |\varphi(\beta') - \varphi(\beta'')| < \varepsilon\big).
+\]
+Ako je $b = +\infty$, postoji $\lim_{\beta \to +\infty} \varphi(\beta)$ akko
+\[
+    (\forall \varepsilon > 0)\,(\exists \beta_0)\,(\forall \beta', \beta'' \in A)\quad \big(\beta' > \beta_0,\, \beta'' > \beta_0 \implies |\varphi(\beta') - \varphi(\beta'')| < \varepsilon\big).
+\]
+
+\medskip
+
+Neka je $f \in R[a, \beta]$ za svako $[a, \beta] \subset (a, b)$ i neka je $b \in \overline{\mathbb{R}}$ singularitet.
+
+\begin{theorem}
+Integral $\displaystyle \int_a^b f(x)\,dx$ konvergira ako i samo ako za svako $\varepsilon > 0$ postoji $\beta_0 \in (a, b)$ tako da za svako $\beta_1, \beta_2 \in (\beta_0, b)$ važi
+\[
+    \left| \int_{\beta_1}^{\beta_2} f(x)\,dx \right| < \varepsilon.
+\]
+\end{theorem}
+
+\begin{proof}
+Integral $\displaystyle \int_a^b f(x)\,dx$ konvergira ako postoji granična vrednost $\lim_{\beta \to b} \varphi(\beta)$, gde je $\varphi(\beta) = \int_a^\beta f(x)\,dx$.
+
+Na osnovu Košijevog principa, $\lim_{\beta \to b} \varphi(\beta)$ postoji akko
+\[
+    (\forall \varepsilon > 0)\,(\exists \beta_0)\,(\forall \beta', \beta'' \in (a, b))\quad \left(\beta' > \beta_0,\, \beta'' > \beta_0 \implies |\varphi(\beta') - \varphi(\beta'')| = \left|\int_{\beta'}^{\beta''} f(x)\,dx\right| < \varepsilon\right).
+\]
+\end{proof}
+
+\begin{theorem}
+Neka je $|f(x)| \le g(x)$ za svako $x \in (a, b)$. Ako $\displaystyle \int_a^b g(x)\,dx$ konvergira, onda i $\displaystyle \int_a^b f(x)\,dx$ konvergira.
+\end{theorem}
+
+\begin{proof}
+Neka su ispunjeni uslovi stava. Dokazaćemo da $\displaystyle \int_a^b f(x)\,dx$ konvergira. Neka je $\varepsilon > 0$ proizvoljno. Na osnovu konvergencije $\int_a^b g(x)\,dx$ i prethodne teoreme, postoji $\beta_0 \in (a, b)$ tako da za svako $\beta', \beta'' \in (\beta_0, b)$ sa $\beta' < \beta''$ važi $\int_{\beta'}^{\beta''} g(x)\,dx < \varepsilon$. Tada važi:
+\[
+    \left|\int_{\beta'}^{\beta''} f(x)\,dx\right| \le \int_{\beta'}^{\beta''} |f(x)|\,dx \le \int_{\beta'}^{\beta''} g(x)\,dx < \varepsilon.
+\]
+\end{proof}
+
+\begin{definition}
+Nesvojstveni integral $\displaystyle \int_a^b f(x)\,dx$ \textbf{apsolutno konvergira} ako konvergira $\displaystyle \int_a^b |f(x)|\,dx$.
+\end{definition}
+
+\begin{corollary}
+Ako $\displaystyle \int_a^b f(x)\,dx$ apsolutno konvergira, onda $\displaystyle \int_a^b f(x)\,dx$ konvergira.
+\end{corollary}
+
+\begin{proof}
+Sledi na osnovu prethodnog stava ($g(x) = |f(x)|$).
+\end{proof}
+
+\begin{example}
+Ispitati konvergenciju integrala $\displaystyle \int_1^{+\infty} \frac{\cos x}{x^2}\,dx$.
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.68, yscale=2.1, >=stealth]
+    % Zajedničke postavke krivulja
+    \def\amp{1.35}
+
+    % ================= LIJEVO: f(x) = cos(x)/x^2 =================
+    \begin{scope}
+        % Osjenčena područja (pozitivno / negativno)
+        \fill[red!20, domain=1.0:1.5708, smooth, samples=60, variable=\x]
+            (1.0,0) -- plot ({\x}, {\amp*cos(deg(\x))/(\x*\x)}) -- (1.5708,0) -- cycle;
+        \fill[red!10, domain=1.5708:4.7124, smooth, samples=120, variable=\x]
+            (1.5708,0) -- plot ({\x}, {\amp*cos(deg(\x))/(\x*\x)}) -- (4.7124,0) -- cycle;
+        \fill[red!20, domain=4.7124:6.9, smooth, samples=120, variable=\x]
+            (4.7124,0) -- plot ({\x}, {\amp*cos(deg(\x))/(\x*\x)}) -- (6.9,0) -- cycle;
+
+        % Osi
+        \draw[->, thick] (0, 0) -- (7.6, 0) node[right] {$x$};
+        \draw[->, thick] (0, -0.45) -- (0, 1.45) node[above] {$y$};
+
+        % Krivulja f
+        \draw[thick, color=black, domain=1.0:6.9, smooth, samples=240, variable=\x]
+            plot ({\x}, {\amp*cos(deg(\x))/(\x*\x)});
+
+        % Projekcije i oznake na x-osi
+        \draw[dashed, thin, gray] (1.0, 0) -- (1.0, {\amp*cos(deg(1.0))});
+        \draw[thick] (1.0, -0.06) -- (1.0, 0.06) node[below=4pt, font=\footnotesize] {$1$};
+        \draw[thick] (1.5708, -0.06) -- (1.5708, 0.06) node[below=13pt, font=\footnotesize] {$\frac{\pi}{2}$};
+        \draw[thick] (4.7124, -0.06) -- (4.7124, 0.06) node[below=4pt, font=\footnotesize] {$\frac{3\pi}{2}$};
+        \draw[thick] (6.2832, -0.06) -- (6.2832, 0.06) node[below=13pt, font=\footnotesize] {$2\pi$};
+
+        \node[anchor=west, font=\small] at (3.2, 0.5) {$f(x) = \dfrac{\cos x}{x^2}$};
+    \end{scope}
+
+    % ================= DESNO: |f(x)| i g(x) = 1/x^2 =================
+    \begin{scope}[xshift=9.6cm]
+        % Osjenčena površina ispod g(x) (dominanta)
+        \fill[red!20, domain=1.0:6.9, smooth, samples=200, variable=\x]
+            (1.0,0) -- plot ({\x}, {\amp/(\x*\x)}) -- (6.9,0) -- cycle;
+
+        % Osi
+        \draw[->, thick] (0, 0) -- (7.6, 0) node[right] {$x$};
+        \draw[->, thick] (0, -0.45) -- (0, 1.65) node[above] {$y$};
+
+        % Dominanta g(x) = 1/x^2 (plava) i |f(x)| (crna)
+        \draw[blue, dashed, thick, domain=1.0:6.9, smooth, samples=200, variable=\x]
+            plot ({\x}, {\amp/(\x*\x)});
+        \draw[thick, color=black, domain=1.0:6.9, smooth, samples=240, variable=\x]
+            plot ({\x}, {\amp*abs(cos(deg(\x)))/(\x*\x)});
+
+        % Projekcije i oznake na x-osi
+        \draw[dashed, thin, gray] (1.0, 0) -- (1.0, \amp);
+        \draw[thick] (1.0, -0.06) -- (1.0, 0.06) node[below=4pt, font=\footnotesize] {$1$};
+        \draw[thick] (1.5708, -0.06) -- (1.5708, 0.06) node[below=13pt, font=\footnotesize] {$\frac{\pi}{2}$};
+        \draw[thick] (4.7124, -0.06) -- (4.7124, 0.06) node[below=4pt, font=\footnotesize] {$\frac{3\pi}{2}$};
+        \draw[thick] (6.2832, -0.06) -- (6.2832, 0.06) node[below=13pt, font=\footnotesize] {$2\pi$};
+
+        \node[blue, anchor=west, font=\small] at (1.2, 1.35) {$g(x) = \dfrac{1}{x^2}$};
+        \node[anchor=west, font=\small] at (3.2, 0.5) {$|f(x)| \le g(x)$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Dokazaćemo da $\displaystyle \int_1^{+\infty} f(x)\,dx$ apsolutno konvergira. Važi
+\[
+    \left|\frac{\cos x}{x^2}\right| \le \frac{1}{x^2} \quad \text{za svako } x \ge 1.
+\]
+Iz konvergencije integrala $\displaystyle \int_1^{+\infty} \frac{dx}{x^2}$ (videti primer, $p = 2 > 1$) i na osnovu stava ($g(x) = \frac{1}{x^2}$) sledi konvergencija integrala $\displaystyle \int_1^{+\infty} \left|\frac{\cos x}{x^2}\right| dx$, to jest $\displaystyle \int_1^{+\infty} f(x)\,dx$ apsolutno konvergira. Na osnovu posledice sledi da $\displaystyle \int_1^{+\infty} f(x)\,dx$ konvergira.
+
+\subsubsection*{Geometrijska interpretacija teoreme}
+
+Površina oblasti „ispod“ $|f|$ je manja od površine „ispod“ $g(x)$. Da se podsetimo: konvergencija nesvojstvenog integrala $\int_a^b f(x)\,dx$ u slučaju kada je $f \in C[a,b)$ pozitivna ekvivalentna je tome da li je površina „ispod“ grafika funkcije $f$ konačna.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.35, >=stealth]
+    % Parametri domena i vizuelnog skaliranja
+    \def\xa{0.9}
+    \def\xb{4.6}
+    \def\xbeta{3.85}
+
+    % Sjenčenje površine ispod g(x) (ukupna dominanta)
+    \fill[red!12, domain=\xa:\xbeta, smooth, samples=160, variable=\x]
+        (\xa, 0) -- plot ({\x}, {2.4/(\x^0.65) + 0.35}) -- (\xbeta, 0) -- cycle;
+
+    % Sjenčenje površine ispod |f(x)| (manja oblast)
+    \fill[red!30, domain=\xa:\xbeta, smooth, samples=180, variable=\x]
+        (\xa, 0) -- plot ({\x}, {1.25/(\x^0.75) + 0.22*sin(deg(3.2*\x)) + 0.35}) -- (\xbeta, 0) -- cycle;
+
+    % Koordinatne ose
+    \draw[->, thick] (-0.35, 0) -- (5.55, 0) node[right] {$x$};
+    \draw[->, thick] (0, -0.35) -- (0, 3.85) node[above] {$y$};
+
+    % Kriva dominanta g(x)
+    \draw[blue!75!black, thick, domain=\xa:5.15, smooth, samples=180, variable=\x]
+        plot ({\x}, {2.4/(\x^0.65) + 0.35})
+        node[anchor=west, font=\small] at (5.18, {2.4/(5.15^0.65) + 0.35}) {$g(x)$};
+
+    % Kriva |f(x)|
+    \draw[black, very thick, domain=\xa:5.15, smooth, samples=220, variable=\x]
+        plot ({\x}, {1.25/(\x^0.75) + 0.22*sin(deg(3.2*\x)) + 0.35})
+        node[anchor=west, font=\small] at (5.18, {1.25/(5.15^0.75) + 0.22*sin(deg(3.2*5.15)) + 0.35}) {$|f(x)|$};
+
+    % Vertikalna asimptota / singularitet b
+    \draw[dashed, gray, thick] (\xb, -0.1) -- (\xb, 3.25);
+
+    % Projekcije granica a i beta
+    \draw[dashed, black!70] (\xbeta, 0) -- (\xbeta, {2.4/(\xbeta^0.65) + 0.35});
+    \draw[dashed, black!70] (\xa, 0) -- (\xa, {2.4/(\xa^0.65) + 0.35});
+
+    % Podeoci na x-osi
+    \draw[thick] (\xa, -0.07) -- (\xa, 0.07) node[below=5pt] {$a$};
+    \draw[thick] (\xbeta, -0.07) -- (\xbeta, 0.07) node[below=5pt] {$\beta$};
+    \draw[thick] (\xb, -0.07) -- (\xb, 0.07) node[below=5pt] {$b$};
+    \node[below left] at (0, 0) {$0$};
+
+    % Oznake površina izvan sjene sa zakrivljenim strelicama
+    \node[blue!80!black, font=\small, anchor=south west] (pg) at (2.55, 3.18)
+        {$P_g = \displaystyle\int_a^\beta g(x)\,dx$};
+    \draw[->, thick, blue!80!black, bend right=18] (pg.south west) to (2.15, 2.02);
+
+    \node[black, font=\small, anchor=west] (pf) at (4.95, 2.15)
+        {$P_{|f|} = \displaystyle\int_a^\beta |f(x)|\,dx$};
+    \draw[->, thick, black!85, bend left=22] (pf.west) to (3.15, 1.05);
+
+\end{tikzpicture}
+\end{center}
+
+Navešćemo neke kriterijume konvergencije integrala kada je funkcija nenegativna.
+
+\begin{theorem}
+Neka su $\displaystyle \int_a^b f(x)\,dx$ i $\displaystyle \int_a^b g(x)\,dx$ nesvojstveni integrali sa singularitetom u $b \in \mathbb{R} \cup \{+\infty\}$ i neka je $0 \le f(x) \le g(x)$ za svako $x \in [a, b)$.
+\begin{itemize}
+    \item Ako $\displaystyle \int_a^b g(x)\,dx$ konvergira, onda i $\displaystyle \int_a^b f(x)\,dx$ konvergira.
+    \item Ako $\displaystyle \int_a^b f(x)\,dx$ divergira, onda i $\displaystyle \int_a^b g(x)\,dx$ divergira.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Funkcije $\varphi_1(x) = \int_a^x f(t)\,dt$ i $\varphi_2(x) = \int_a^x g(t)\,dt$ su rastuće (jer su $f$ i $g$ nenegativne) i važi $\varphi_1(x) \le \varphi_2(x)$ za svako $x \in [a, b)$. Ako $\int_a^b g(x)\,dx$ konvergira, onda postoji $\lim_{\beta \to b} \varphi_2(\beta) = M$. Odavde postoji $\lim_{\beta \to b} \varphi_1(\beta)$ ($\varphi_1$ je monotona i ograničena sa $M$), to jest $\int_a^b f(x)\,dx$ konvergira.
+
+Drugo tvrđenje je kontrapozicija prvog.
+\end{proof}
+
+\begin{theorem}
+Neka su $I_1 = \displaystyle \int_a^b f(x)\,dx$ i $I_2 = \displaystyle \int_a^b g(x)\,dx$ nesvojstveni integrali sa singularitetom u $b \in \mathbb{R} \cup \{+\infty\}$, $f(x) \ge 0$ i $g(x) > 0$ za svako $x \in [a, b)$ i
+\[
+    \lim_{x \to b} \frac{f(x)}{g(x)} = C, \quad 0 \le C \le +\infty.
+\]
+\begin{enumerate}
+    \item[a)] Ako je $C < +\infty$, onda iz konvergencije $I_2$ sledi konvergencija $I_1$.
+    \item[b)] Ako je $C > 0$, onda iz divergencije $I_2$ sledi divergencija $I_1$.
+    \item[c)] Specijalno, ako je $C \in (0, +\infty)$, onda
+    \[
+        I_1 \text{ konvergira} \iff I_2 \text{ konvergira}
+    \]
+    (to jest ekvikonvergentni, istog tipa konvergencije).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Neka su zadovoljeni uslovi stava.
+
+\textbf{a)} Neka je $C < +\infty$ i neka $I_2$ konvergira. Dokazaćemo da $I_1$ konvergira. Iz $\lim_{x \to b} \frac{f(x)}{g(x)} = C$ sledi da za $\varepsilon = 1$ postoji $\beta_0$ tako da
+\[
+    C - 1 < \frac{f(x)}{g(x)} < C + 1 \quad \text{za svako } x \in (\beta_0, b),
+\]
+t.j.\ $(C - 1) g(x) < f(x) < (C + 1) g(x)$ za svako $x \in (\beta_0, b)$. Iz konvergencije $I_2$ sledi da konvergira $\int_{\beta_0}^b g(x)\,dx$, a odatle i $\int_{\beta_0}^b (C + 1) g(x)\,dx$. Na osnovu kriterijuma sledi da $\int_{\beta_0}^b f(x)\,dx$ konvergira ($f \le (C + 1)g$). Odavde konvergira i $\int_a^b f(x)\,dx$.
+
+\textbf{b)} Neka je $C > 0$ i neka $I_2$ divergira. Pretpostavimo da $I_1$ konvergira. Tada je
+\[
+    \lim_{x \to b} \frac{g(x)}{f(x)} = \frac{1}{C} = C' < +\infty
+\]
+(iz $\frac{1}{C} > 0$ može se pokazati da je $f(x) > 0$ u okolini tačke $b$). Na osnovu a) sledi da $I_2$ konvergira, što je kontradikcija. Dakle, $I_1$ divergira.
+
+\textbf{c)} Sledi iz a) i b).
+\end{proof}
+
+\begin{corollary}
+Neka su $I_1 = \displaystyle \int_a^b f(x)\,dx$ i $I_2 = \displaystyle \int_a^b g(x)\,dx$ nesvojstveni integrali i $f(x) \ge 0$, $g(x) \ge 0$ za svako $x \in [a, b)$ ($b \in \mathbb{R} \cup \{+\infty\}$ je singularitet). Ako $f \sim g$ (kada $x \to b$), onda su $I_1$ i $I_2$ ekvikonvergentni (t.j.\ $I_1 \text{ konvergira} \iff I_2 \text{ konvergira}$).
+\end{corollary}
+
+\begin{example}
+Ispitati konvergenciju integrala:
+\[
+    \text{a)} \int_0^{+\infty} e^{-x^2}\,dx \qquad
+    \text{b)} \int_1^{+\infty} \frac{dx}{x\sqrt[3]{1+x^3}}.
+\]
+\end{example}
+
+\begin{enumerate}
+    \item[a)] Neka je $f(x) = e^{-x^2}$ i $g(x) = e^{-x}$, $x \in [1, +\infty)$. Važi $0 \le f(x) \le g(x)$ za svako $x \in [1, +\infty)$. Iz konvergencije $\int_1^{+\infty} e^{-x}\,dx$ sledi konvergencija $\int_1^{+\infty} e^{-x^2}\,dx$. Funkcija $f$ je Riman-integrabilna na $[0, 1]$, pa imamo da integral $\displaystyle \int_0^{+\infty} e^{-x^2}\,dx$ konvergira.
+
+    \item[b)] Neka je $f(x) = \frac{1}{x\sqrt[3]{1+x^3}}$ i $g(x) = \frac{1}{x^2}$, $x \in [1, +\infty)$. Važi $f \sim g$ (kada $x \to +\infty$), jer $\lim_{x \to +\infty} \frac{f(x)}{g(x)} = 1$. Integral $\displaystyle \int_1^{+\infty} \frac{dx}{x^2}$ konvergira ($2 > 1$). Na osnovu posledice, integral $\displaystyle \int_1^{+\infty} f(x)\,dx$ konvergira.
+\end{enumerate}
+
+\begin{example}[Nesvojstveni integral koji konvergira, a ne konvergira apsolutno]
+Ispitati konvergenciju i apsolutnu konvergenciju integrala
+\[
+    \int_{\pi/2}^{+\infty} \frac{\sin x}{x}\,dx.
+\]
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.65, yscale=1.55, >=stealth]
+    % Parametri (skalirani radi preglednosti)
+    \def\xstart{1.5708}
+    \def\xend{9.6}
+    \def\amp{2.5}
+
+    % ================= LIJEVO: f(x) = sin(x)/x =================
+    \begin{scope}
+        % Osjenčena područja (pozitivno / negativno)
+        \fill[red!20, domain=\xstart:3.1416, smooth, samples=100, variable=\x]
+            (\xstart,0) -- plot ({\x}, {\amp*sin(deg(\x))/\x}) -- (3.1416,0) -- cycle;
+        \fill[red!10, domain=3.1416:6.2832, smooth, samples=120, variable=\x]
+            (3.1416,0) -- plot ({\x}, {\amp*sin(deg(\x))/\x}) -- (6.2832,0) -- cycle;
+        \fill[red!20, domain=6.2832:9.4248, smooth, samples=120, variable=\x]
+            (6.2832,0) -- plot ({\x}, {\amp*sin(deg(\x))/\x}) -- (9.4248,0) -- cycle;
+
+        % Osi
+        \draw[->, thick] (0.5, 0) -- (10.5, 0) node[right] {$x$};
+        \draw[->, thick] (1.0, -0.95) -- (1.0, 1.85) node[above] {$y$};
+
+        % Krivulja f
+        \draw[thick, color=black, domain=\xstart:\xend, smooth, samples=260, variable=\x]
+            plot ({\x}, {\amp*sin(deg(\x))/\x});
+
+        % Projekcije i oznake na x-osi
+        \draw[dashed, thin, gray] (\xstart, 0) -- (\xstart, {\amp*sin(deg(\xstart))/\xstart});
+        \draw[thick] (\xstart, -0.07) -- (\xstart, 0.07) node[below=4pt, font=\footnotesize] {$\frac{\pi}{2}$};
+        \draw[thick] (3.1416, -0.07) -- (3.1416, 0.07) node[below=13pt, font=\footnotesize] {$\pi$};
+        \draw[thick] (6.2832, -0.07) -- (6.2832, 0.07) node[below=4pt, font=\footnotesize] {$2\pi$};
+        \draw[thick] (9.4248, -0.07) -- (9.4248, 0.07) node[below=13pt, font=\footnotesize] {$3\pi$};
+
+        \node[anchor=west, font=\small] at (5.6, 1.52) {$f(x) = \dfrac{\sin x}{x}$};
+    \end{scope}
+
+    % ================= DESNO: |f(x)| = |sin(x)|/x =================
+    \begin{scope}[xshift=11.4cm]
+        % Osjenčena površina ispod |f|
+        \fill[red!20, domain=\xstart:\xend, smooth, samples=260, variable=\x]
+            (\xstart,0) -- plot ({\x}, {\amp*abs(sin(deg(\x)))/\x}) -- (\xend,0) -- cycle;
+
+        % Osi
+        \draw[->, thick] (0.5, 0) -- (10.5, 0) node[right] {$x$};
+        \draw[->, thick] (1.0, -0.95) -- (1.0, 1.85) node[above] {$y$};
+
+        % Krivulja |f|
+        \draw[thick, color=black, domain=\xstart:\xend, smooth, samples=260, variable=\x]
+            plot ({\x}, {\amp*abs(sin(deg(\x)))/\x});
+
+        % Projekcije i oznake na x-osi
+        \draw[dashed, thin, gray] (\xstart, 0) -- (\xstart, {\amp*abs(sin(deg(\xstart)))/\xstart});
+        \draw[thick] (\xstart, -0.07) -- (\xstart, 0.07) node[below=4pt, font=\footnotesize] {$\frac{\pi}{2}$};
+        \draw[thick] (3.1416, -0.07) -- (3.1416, 0.07) node[below=13pt, font=\footnotesize] {$\pi$};
+        \draw[thick] (6.2832, -0.07) -- (6.2832, 0.07) node[below=4pt, font=\footnotesize] {$2\pi$};
+        \draw[thick] (9.4248, -0.07) -- (9.4248, 0.07) node[below=13pt, font=\footnotesize] {$3\pi$};
+
+        \node[anchor=west, font=\small] at (5.6, 1.52) {$|f(x)| = \dfrac{|\sin x|}{x}$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\medskip
+\noindent\textbf{Numeričke aproksimacije:}
+\begin{center}
+\begin{tabular}{ll|ll}
+    \hline
+    Interval & Vrednost & Interval & Vrednost \\
+    \hline
+    $\displaystyle\int_{\pi/2}^{\pi} \frac{\sin x}{x}\,dx$ & $\approx 0.4812$ &
+    $\displaystyle\int_{\pi/2}^{5\pi/2} \frac{\sin x}{x}\,dx$ & $\approx 0.1851$ \\
+    $\displaystyle\int_{\pi/2}^{3\pi/2} \frac{\sin x}{x}\,dx$ & $\approx 0.2376$ &
+    $\displaystyle\int_{0}^{3\pi} \frac{\sin x}{x}\,dx$ & $\approx 0.304$ \\
+    $\displaystyle\int_{\pi/2}^{2\pi} \frac{\sin x}{x}\,dx$ & $\approx 0.0474$ &
+    $\displaystyle\int_{\pi/2}^{+\infty} \frac{\sin x}{x}\,dx$ & $\approx 0.2$ \\
+    \hline
+\end{tabular}
+\end{center}
+\[
+    \int_{\pi/2}^{+\infty} \left|\frac{\sin x}{x}\right| dx = +\infty.
+\]
+
+Može se dokazati: $\displaystyle \int_0^{+\infty} \frac{\sin x}{x}\,dx = \frac{\pi}{2}$ ($\displaystyle \int_{-\infty}^{+\infty} \frac{\sin x}{x}\,dx = \pi$).
+
+Za svako $\beta \in \left(\frac{\pi}{2}, +\infty\right)$ važi:
+\[
+    \int_{\pi/2}^{\beta} \frac{\sin x}{x}\,dx =
+    \left(
+        \begin{aligned}
+            u &= \frac{1}{x} & \implies du &= -\frac{dx}{x^2} \\
+            dv &= \sin x\,dx & \implies v &= -\cos x
+        \end{aligned}
+    \right)
+    = \left. \left(-\frac{\cos x}{x}\right) \right|_{\pi/2}^{\beta} - \int_{\pi/2}^{\beta} \frac{\cos x}{x^2}\,dx.
+\]
+Iz $\lim_{\beta \to +\infty} \left(-\frac{\cos \beta}{\beta}\right) = 0$ i konvergencije $\int_{\pi/2}^{+\infty} \frac{\cos x}{x^2}\,dx$ (dokazali smo) sledi i konvergencija $\int_{\pi/2}^{+\infty} \frac{\sin x}{x}\,dx$.
+
+Dokazaćemo da integral $\displaystyle \int_{\pi/2}^{+\infty} \frac{\sin x}{x}\,dx$ ne konvergira apsolutno. Važi:
+\[
+    \int_{\pi/2}^{\beta} \left|\frac{\sin x}{x}\right| dx \ge \int_{\pi/2}^{\beta} \frac{\sin^2 x}{x}\,dx = \frac{1}{2} \int_{\pi/2}^{\beta} \frac{1}{x}\,dx - \frac{1}{2} \int_{\pi/2}^{\beta} \frac{\cos 2x}{x}\,dx
+\]
+(jer je $|\sin x| \ge \sin^2 x$).
+
+Znamo da je $\lim_{\beta \to +\infty} \int_{\pi/2}^{\beta} \frac{1}{x}\,dx = +\infty$ (jer $\int_{\pi/2}^{+\infty} \frac{dx}{x}$ je divergentan).
+
+Dokazaćemo da postoji $\lim_{\beta \to +\infty} \int_{\pi/2}^{\beta} \frac{\cos 2x}{x}\,dx$ (to jest $\int_{\pi/2}^{+\infty} \frac{\cos 2x}{x}\,dx$ konvergira):
+\[
+    \int_{\pi/2}^{\beta} \frac{\cos 2x}{x}\,dx =
+    \left(
+        \begin{aligned}
+            u &= \frac{1}{x} & \implies du &= -\frac{dx}{x^2} \\
+            dv &= \cos(2x)\,dx & \implies v &= \frac{1}{2}\sin 2x
+        \end{aligned}
+    \right)
+    = \left. \frac{1}{2} \frac{\sin 2x}{x} \right|_{\pi/2}^{\beta} + \frac{1}{2} \int_{\pi/2}^{\beta} \frac{\sin 2x}{x^2}\,dx.
+\]
+Iz $\lim_{\beta \to +\infty} \frac{\sin 2\beta}{\beta} = 0$ i konvergencije integrala $\int_{\pi/2}^{+\infty} \frac{\sin 2x}{x^2}\,dx$ (apsolutno konvergira, slično kao i $\int_{\pi/2}^{+\infty} \frac{\cos x}{x^2}\,dx$), sledi da $\int_{\pi/2}^{+\infty} \frac{\cos 2x}{x}\,dx$ konvergira.
+
+Prema tome, $\displaystyle \int_{\pi/2}^{+\infty} \frac{\sin^2 x}{x}\,dx$ divergira, pa i $\displaystyle \int_{\pi/2}^{+\infty} \left|\frac{\sin x}{x}\right| dx$ divergira.
+
+\begin{example}
+(Nesvojstveni integral koji konvergira sa singularitetom u $+\infty$, a ne važi $\lim_{x \to +\infty} f(x) = 0$.)
+\end{example}
+
+Frenelovi integrali $I = \displaystyle \int_0^{+\infty} \sin(x^2)\,dx$ i $J = \displaystyle \int_0^{+\infty} \cos(x^2)\,dx$ konvergiraju, a granične vrednosti $\lim_{x \to +\infty} \sin(x^2)$ i $\lim_{x \to +\infty} \cos(x^2)$ ne postoje.
+
+Za $x_n' = \sqrt{2n\pi} \to +\infty$ važi $\lim_{n \to \infty} \sin((x_n')^2) = 0$, a za $x_n'' = \sqrt{2n\pi + \frac{\pi}{2}} \to +\infty$ važi $\lim_{n \to \infty} \sin((x_n'')^2) = 1$, odakle ne postoji $\lim_{x \to +\infty} \sin(x^2)$ (slično i za $\lim_{x \to +\infty} \cos(x^2)$).
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.75, yscale=1.2]
+    \draw[->, thick] (-0.3, 0) -- (20.2, 0) node[right] {$x$};
+    \draw[->, thick] (0, -1.3) -- (0, 1.4) node[above] {$y$};
+    \draw[dashed] (-0.3, 1) -- (19.9, 1);
+    \draw[dashed] (-0.3, -1) -- (19.9, -1);
+    \node[left] at (0, 1) {$1$};
+    \node[left] at (0, -1) {$-1$};
+    \node[below left] at (0, 0) {$0$};
+    \draw[blue, thick, domain=0:19.9, samples=1100, smooth, variable=\x]
+        plot ({\x}, {sin(deg(0.25*\x*\x))});
+    \node[above] at (9.9, 1.45) {$y = \sin(x^2)$};
+\end{tikzpicture}
+\end{center}
+
+Dokazaćemo konvergenciju integrala $\displaystyle \int_0^{+\infty} \sin x^2\,dx$. Integral $\int_0^1 \sin x^2\,dx$ je Rimanov ($f(x) = \sin x^2$ je neprekidna na $[0, 1]$), pa integral $\int_0^{+\infty} \sin x^2\,dx$ konvergira akko integral $\int_1^{+\infty} \sin x^2\,dx$ konvergira.
+
+Važi:
+\[
+    \int_1^{\beta} \sin x^2\,dx =
+    \left(
+        \begin{aligned}
+            x &= \sqrt{t} \\
+            dx &= \frac{dt}{2\sqrt{t}}
+        \end{aligned}
+    \right)
+    = \int_1^{\beta^2} \sin t\,\frac{dt}{2\sqrt{t}}
+    = \frac{1}{2} \int_1^{\beta^2} \frac{\sin t}{\sqrt{t}}\,dt
+\]
+\[
+    = \left(
+        \begin{aligned}
+            u &= \frac{1}{\sqrt{t}} & \implies du &= -\frac{1}{2} t^{-3/2}\,dt \\
+            dv &= \sin t\,dt & \implies v &= -\cos t
+        \end{aligned}
+    \right)
+    = \frac{1}{2} \left. \left(-\frac{\cos t}{\sqrt{t}}\right) \right|_1^{\beta^2} - \frac{1}{2} \int_1^{\beta^2} \frac{\cos t}{t^{3/2}}\,dt.
+\]
+S obzirom na to da je $\lim_{\beta \to +\infty} \frac{\cos \beta^2}{\beta} = 0$, imamo da $\int_1^{+\infty} \sin x^2\,dx$ konvergira akko $\int_1^{+\infty} \frac{\cos t}{t^{3/2}}\,dt$ konvergira.
+
+Imamo $\left|\frac{\cos t}{t^{3/2}}\right| \le \frac{1}{t^{3/2}}$ i $\int_1^{+\infty} \frac{dt}{t^{3/2}}$ konvergira, odakle $\int_1^{+\infty} \left|\frac{\cos t}{t^{3/2}}\right| dt$ konvergira, odnosno $\int_1^{+\infty} \frac{\cos t}{t^{3/2}}\,dt$ apsolutno konvergira. Odavde $\int_1^{+\infty} \frac{\cos t}{t^{3/2}}\,dt$ konvergira.
+
+Prema tome, $\displaystyle \int_1^{+\infty} \sin x^2\,dx$ konvergira, a odatle konvergira i $\displaystyle \int_0^{+\infty} \sin x^2\,dx$.
+
+\begin{example}
+Ispitati konvergenciju sledećih integrala u zavisnosti od realnih parametara $\alpha$ i $\beta$:
+\[
+    \text{a)} \int_e^{+\infty} \frac{dx}{x^\alpha (\ln x)^\beta} \qquad
+    \text{b)} \int_1^e \frac{dx}{x^\alpha (\ln x)^\beta} \qquad
+    \text{c)} \int_1^{+\infty} \frac{dx}{x^\alpha (\ln x)^\beta}.
+\]
+\end{example}
+
+\begin{enumerate}
+    \item[a)] Singularitet je $+\infty$. Ako je $\alpha = 1$, onda je
+    \[
+        \int_e^{+\infty} \frac{dx}{x(\ln x)^\beta} =
+        \left(
+            \begin{aligned}
+                \ln x &= t \\
+                \frac{1}{x}\,dx &= dt
+            \end{aligned}
+        \right)
+        = \int_1^{+\infty} \frac{dt}{t^\beta},
+    \]
+    što konvergira $\iff \beta > 1$.
+
+    Ako je $\alpha > 1$, onda za $\lambda \in (1, \alpha)$ važi:
+    \[
+        \lim_{x \to +\infty} \frac{\dfrac{1}{x^\alpha (\ln x)^\beta}}{\dfrac{1}{x^\lambda}}
+        = \lim_{x \to +\infty} \frac{(\ln x)^{-\beta}}{x^{\alpha - \lambda}} = 0 \quad (\alpha - \lambda > 0)
+    \]
+    i $\displaystyle \int_e^{+\infty} \frac{dx}{x^\lambda}$ konvergira jer $\lambda > 1$. Na osnovu teoreme, $\displaystyle \int_e^{+\infty} \frac{dx}{x^\alpha (\ln x)^\beta}$ konvergira.
+
+    Ako je $\alpha < 1$, onda za $\lambda \in (\alpha, 1)$ važi:
+    \[
+        \lim_{x \to +\infty} \frac{\dfrac{1}{x^\alpha (\ln x)^\beta}}{\dfrac{1}{x^\lambda}}
+        = \lim_{x \to +\infty} \frac{x^{1 - \alpha}}{(\ln x)^\beta} = +\infty \quad (\lambda - \alpha > 0)
+    \]
+    i $\displaystyle \int_e^{+\infty} \frac{dx}{x^\lambda}$ divergira jer $\lambda < 1$. Na osnovu teoreme, $\displaystyle \int_e^{+\infty} \frac{dx}{x^\alpha (\ln x)^\beta}$ divergira.
+
+    Prema tome, $\displaystyle \int_e^{+\infty} \frac{dx}{x^\alpha (\ln x)^\beta}$ konvergira akko $\alpha > 1$ ili $(\alpha = 1,\, \beta > 1)$.
+
+    \item[b)] Za $\beta \le 0$ integral je Rimanov i konvergira. Za $\beta > 0$ singularitet je $x = 1$. Važi:
+    \[
+        \int_1^e \frac{dx}{x^\alpha (\ln x)^\beta} =
+        \left(
+            \begin{aligned}
+                \ln x &= t \\
+                x &= e^t,\; dx = e^t\,dt
+            \end{aligned}
+        \right)
+        = \int_0^1 \frac{e^t\,dt}{e^{\alpha t} t^\beta}
+        = \int_0^1 \frac{e^{(1-\alpha)t}}{t^\beta}\,dt.
+    \]
+    Iz $\frac{e^{(1-\alpha)t}}{t^\beta} \sim \frac{1}{t^\beta}$ kada $t \to 0$ sledi da
+    \[
+        \int_0^1 \frac{e^{(1-\alpha)t}}{t^\beta}\,dt \text{ konvergira} \iff \int_0^1 \frac{1}{t^\beta}\,dt \text{ konvergira} \iff \beta < 1.
+    \]
+    Prema tome, $\displaystyle \int_1^e \frac{dx}{x^\alpha (\ln x)^\beta}$ konvergira akko $\beta < 1$.
+
+    \item[c)]
+    \[
+        \int_1^{+\infty} \frac{dx}{x^\alpha (\ln x)^\beta} \text{ konvergira}
+        \iff \int_1^e \frac{dx}{x^\alpha (\ln x)^\beta} \text{ konvergira i } \int_e^{+\infty} \frac{dx}{x^\alpha (\ln x)^\beta} \text{ konvergira}
+    \]
+    \[
+        \iff \big[\alpha > 1 \lor (\alpha = 1 \land \beta > 1)\big] \land \beta < 1
+        \iff \alpha > 1 \land \beta < 1.
+    \]
+    Prema tome, $\displaystyle \int_1^{+\infty} \frac{dx}{x^\alpha (\ln x)^\beta}$ konvergira akko $\alpha > 1 \land \beta < 1$.
+\end{enumerate}
